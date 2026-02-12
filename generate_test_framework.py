@@ -187,7 +187,7 @@ venv/
 """,
 
     "package.json": """{
-  "name": "car-purchase-test-automation",
+  "name": "automobilmart-test-automation",
   "version": "2.0.0",
   "description": "Enterprise test automation framework for Car Purchase Application",
   "main": "index.js",
@@ -2239,7 +2239,7 @@ def main():
     print("=" * 80)
 
     # Define base directory
-    base_dir = Path("/home/claude/car-purchase-test-automation")
+    base_dir = Path("/home/claude/automobilmart-test-automation")
 
     # Create structure
     create_structure(base_dir, STRUCTURE)
@@ -2277,7 +2277,7 @@ def main():
     print("=" * 80)
     print(f"\n📂 Framework location: {base_dir}")
     print("\n📋 Next steps:")
-    print("1. cd car-purchase-test-automation")
+    print("1. cd automobilmart-test-automation")
     print("2. npm install")
     print("3. npx playwright install")
     print("4. cp .env.example .env (and configure)")

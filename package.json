@@ -1,7 +1,7 @@
 {
-  "name": "car-purchase-test-automation",
+  "name": "automobilmart-test-automation",
   "version": "2.0.0",
-  "description": "Enterprise test automation framework for Car Purchase Application",
+  "description": "Enterprise test automation framework for Automobilmart Web Application",
   "main": "index.js",
   "scripts": {
     "test": "cucumber-js",
@@ -29,7 +29,16 @@
     "ci:smoke": "cucumber-js --tags '@smoke' --format json:reports/cucumber-report.json",
     "ci:regression": "cucumber-js --tags 'not @wip' --parallel --format json:reports/cucumber-report.json",
     "docker:build": "docker build -t car-purchase-tests .",
-    "docker:run": "docker run --rm car-purchase-tests"
+    "docker:run": "docker run --rm car-purchase-tests",
+    "perf:normal": "./tests/performance/scripts/run-load-test.sh",
+    "perf:stress": "./tests/performance/scripts/run-stress-test.sh",
+    "perf:peak": "BASE_URL=${BASE_URL} THREADS=500 DURATION=900 ./tests/performance/scripts/run-load-test.sh",
+    "perf:endurance": "THREADS=200 DURATION=28800 ./tests/performance/scripts/run-load-test.sh",
+    "perf:spike": "jmeter -n -t tests/performance/jmx/spike-test.jmx",
+    "perf:report": "jmeter -g tests/performance/results/*.jtl -o tests/performance/results/latest-report",
+    "perf:monitor:start": "docker-compose -f infrastructure/docker/docker-compose.perf.yml up -d",
+    "perf:monitor:stop": "docker-compose -f infrastructure/docker/docker-compose.perf.yml down",
+    "perf:data:generate": "python3 tests/performance/scripts/generate-test-data.py"
   },
   "keywords": [
     "test-automation",
@@ -69,7 +78,8 @@
     "@types/jest": "^29.5.11",
     "ts-jest": "^29.1.1",
     "husky": "^8.0.3",
-    "lint-staged": "^15.2.0"
+    "lint-staged": "^15.2.0",
+    "@faker-js/faker": "^8.3.1"
   },
   "engines": {
     "node": ">=18.0.0",
