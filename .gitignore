@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Test outputs
+test-results/
+playwright-report/
+allure-results/
+allure-report/
+reports/
+screenshots/
+videos/
+downloads/
+trace/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+
+# Test data
+test-data/generated/*
+!test-data/generated/.gitkeep
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Build
+dist/
+build/
+
+# Cache
+.cache/
+.eslintcache
+.prettiercache
+
+# Docker
+.docker/
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.python-version
