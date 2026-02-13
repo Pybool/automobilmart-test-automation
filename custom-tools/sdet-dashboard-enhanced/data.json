@@ -1,0 +1,1874 @@
+{
+  "lastUpdated": "2026-02-12T21:36:27.885Z",
+  "stats": {
+    "featureCount": 5,
+    "scenarioCount": 27
+  },
+  "features": [
+    {
+      "category": "FEATURES",
+      "fileName": "..\\..\\tests\\features\\admin\\installment-approval.feature",
+      "name": "Admin Installment Approval",
+      "tags": [
+        "@critical",
+        "@admin",
+        "@installment",
+        "@approval"
+      ],
+      "scenarios": [
+        {
+          "name": "Admin approves installment request",
+          "lineNumber": 12,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "admin \"approver@carpurchase.com\" is logged in",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin has installment approval permissions",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@happy-path"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "pending installment request exists:",
+              "dataTable": [
+                [
+                  "user_email",
+                  "customer@example.com"
+                ],
+                [
+                  "car_vin",
+                  "VIN-INST-001"
+                ],
+                [
+                  "requested_plan",
+                  "12 months"
+                ],
+                [
+                  "down_payment",
+                  "$6,000"
+                ],
+                [
+                  "kyc_status",
+                  "VERIFIED"
+                ]
+              ]
+            },
+            {
+              "keyword": "When",
+              "text": "admin views request details",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin reviews uploaded KYC documents",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin verifies income proof",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin checks credit score: 720",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin approves request with note \"Income verified, good credit\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "request status changes to \"APPROVED\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "customer receives approval notification",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "customer can proceed with down payment",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car is reserved for customer",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "Admin rejects installment request with reason",
+          "lineNumber": 30,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "admin \"approver@carpurchase.com\" is logged in",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin has installment approval permissions",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@rejection"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "pending installment request for \"lowcredit@example.com\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "admin reviews KYC",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "credit score is 480",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin rejects request with reason \"Credit score below minimum threshold\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "request status changes to \"REJECTED\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "customer receives rejection notification with reason",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car returns to available inventory",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "customer can reapply after 30 days",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "Admin bulk approves multiple requests",
+          "lineNumber": 41,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "admin \"approver@carpurchase.com\" is logged in",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin has installment approval permissions",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@bulk-approval"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "10 pending requests with valid KYC",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "admin selects all 10 requests",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin clicks \"Bulk Approve\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "all 10 requests are approved",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "customers receive individual notifications",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin action is logged",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "Admin approves with conditions",
+          "lineNumber": 50,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "admin \"approver@carpurchase.com\" is logged in",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin has installment approval permissions",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@conditional-approval"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "pending request for \"conditional@example.com\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "admin reviews application",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "requests additional document \"Updated bank statement\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "request status is \"PENDING_ADDITIONAL_DOCS\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "customer is notified to upload additional document",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "customer uploads requested document",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "request returns to admin queue for final approval",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        }
+      ]
+    },
+    {
+      "category": "FEATURES",
+      "fileName": "..\\..\\tests\\features\\admin\\inventory-management.feature",
+      "name": "Admin Inventory Management",
+      "tags": [
+        "@critical",
+        "@admin",
+        "@e2e",
+        "@inventory"
+      ],
+      "scenarios": [
+        {
+          "name": "Admin adds new car to inventory",
+          "lineNumber": 12,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "admin \"admin@carpurchase.com\" is logged in",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin has inventory management permissions",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@happy-path"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "admin is on \"Add Car\" page",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "admin enters car details:",
+              "dataTable": [
+                [
+                  "make",
+                  "Toyota"
+                ],
+                [
+                  "model",
+                  "Camry"
+                ],
+                [
+                  "year",
+                  "2024"
+                ],
+                [
+                  "vin",
+                  "5YFBURHE5HP123456"
+                ],
+                [
+                  "price",
+                  "28000"
+                ],
+                [
+                  "mileage",
+                  "0"
+                ],
+                [
+                  "condition",
+                  "New"
+                ],
+                [
+                  "color",
+                  "Silver"
+                ]
+              ]
+            },
+            {
+              "keyword": "And",
+              "text": "admin uploads 5 high-quality images",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin adds description \"Brand new 2024 Toyota Camry with latest features\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin sets stock quantity to 3",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin publishes listing",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "car appears in public inventory",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "search index is updated within 1 minute",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car is visible in customer search results",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "Duplicate VIN prevents car addition",
+          "lineNumber": 32,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "admin \"admin@carpurchase.com\" is logged in",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin has inventory management permissions",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@validation"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "car with VIN \"DUPLICATE123\" already exists",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "admin attempts to add another car with VIN \"DUPLICATE123\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "error \"VIN already exists in inventory\" is displayed",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car is not added to database",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "Admin imports multiple cars via CSV",
+          "lineNumber": 39,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "admin \"admin@carpurchase.com\" is logged in",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin has inventory management permissions",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@bulk-upload"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "admin has CSV file with 100 car records",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "admin uploads CSV to bulk import",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "system validates all records",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin sees validation summary:",
+              "dataTable": [
+                [
+                  "Valid Records",
+                  "95"
+                ],
+                [
+                  "Invalid Records",
+                  "5"
+                ],
+                [
+                  "Duplicate VINs",
+                  "3"
+                ]
+              ]
+            },
+            {
+              "keyword": "And",
+              "text": "admin can review and fix invalid records",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin confirms import",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "95 cars are added to inventory",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "import log is generated",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "Admin archives sold car",
+          "lineNumber": 53,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "admin \"admin@carpurchase.com\" is logged in",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin has inventory management permissions",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@archiving"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "car \"VIN-SOLD123\" has been sold",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "admin selects car and clicks \"Archive\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "car is removed from public listings",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car status is updated to \"ARCHIVED\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car data is retained for records",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "search index is updated",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "Admin updates car pricing",
+          "lineNumber": 62,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "admin \"admin@carpurchase.com\" is logged in",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin has inventory management permissions",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@pricing"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "car \"VIN-PRICE123\" is listed at \"$25,000\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "admin changes price to \"$23,500\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin applies \"$1,500 discount\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "updated price \"$23,500\" is reflected immediately",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "price history is logged",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "customers see updated pricing",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        }
+      ]
+    },
+    {
+      "category": "FEATURES",
+      "fileName": "..\\..\\tests\\features\\critical\\ai-search.feature",
+      "name": "AI-Powered Vehicle Search",
+      "tags": [
+        "@critical",
+        "@e2e",
+        "@ai",
+        "@search"
+      ],
+      "scenarios": [
+        {
+          "name": "Natural language search returns relevant results",
+          "lineNumber": 13,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "AI search service is operational",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "vector embeddings are up-to-date",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car inventory contains at least 50 vehicles",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@happy-path"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user is on homepage",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "user enters search query \"fuel-efficient sedan under $20k for daily commute\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "AI processes query and extracts:",
+              "dataTable": [
+                [
+                  "vehicle_type",
+                  "sedan"
+                ],
+                [
+                  "price_range",
+                  "< $20,000"
+                ],
+                [
+                  "fuel_economy",
+                  "high"
+                ],
+                [
+                  "use_case",
+                  "daily commute"
+                ]
+              ]
+            },
+            {
+              "keyword": "And",
+              "text": "search returns top 10 most relevant cars",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "results are ranked by relevance score",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "each result shows relevance explanation",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "all results match extracted criteria",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "AI search fallback to traditional search on failure",
+          "lineNumber": 27,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "AI search service is operational",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "vector embeddings are up-to-date",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car inventory contains at least 50 vehicles",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@fallback"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user is on search page",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "user enters \"luxury SUV with leather seats\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "AI service is temporarily unavailable",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "system automatically falls back to keyword search",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user sees banner \"AI search temporarily unavailable, showing keyword results\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "results are still displayed",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "error is logged for monitoring",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "AI search accuracy for different queries",
+          "lineNumber": 37,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "AI search service is operational",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "vector embeddings are up-to-date",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car inventory contains at least 50 vehicles",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@accuracy"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user searches for \"<query>\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "top 3 results should match <expected_type>",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "at least 80% of results are relevant",
+              "dataTable": null
+            }
+          ],
+          "examples": [
+            {
+              "header": [
+                "query",
+                "expected_type"
+              ],
+              "rows": [
+                [
+                  "family car with good safety ratings",
+                  "SUV or Minivan"
+                ],
+                [
+                  "sporty convertible for weekend drives",
+                  "Convertible/Coupe"
+                ],
+                [
+                  "eco-friendly car with low emissions",
+                  "Hybrid or Electric"
+                ],
+                [
+                  "budget-friendly car for first-time buyer",
+                  "Compact/Economy"
+                ],
+                [
+                  "truck for hauling construction materials",
+                  "Pickup Truck"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "AI search handles multiple languages",
+          "lineNumber": 51,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "AI search service is operational",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "vector embeddings are up-to-date",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car inventory contains at least 50 vehicles",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@multilingual"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user is on Spanish language version",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "user searches \"coche económico para estudiantes\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "AI correctly interprets Spanish query",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "returns relevant economy cars",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "results are displayed in Spanish",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "Search refines results based on user preferences",
+          "lineNumber": 59,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "AI search service is operational",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "vector embeddings are up-to-date",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car inventory contains at least 50 vehicles",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@context-awareness"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user \"preference.user@example.com\" previously viewed electric cars",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "user searches \"affordable car\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "AI prioritizes electric/hybrid vehicles in results",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "results reflect user's browsing history",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "AI search response time is acceptable",
+          "lineNumber": 66,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "AI search service is operational",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "vector embeddings are up-to-date",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car inventory contains at least 50 vehicles",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@performance"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user enters search query",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "AI processes the query",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "results are displayed within 2 seconds",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "fallback activates within 3 seconds if AI fails",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "Graceful handling when no results match",
+          "lineNumber": 73,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "AI search service is operational",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "vector embeddings are up-to-date",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car inventory contains at least 50 vehicles",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@empty-results"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user searches \"flying car with jetpack\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "AI finds no matching vehicles",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "user sees \"No vehicles match your search\" message",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "system suggests similar searches",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user can broaden search criteria",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        }
+      ]
+    },
+    {
+      "category": "FEATURES",
+      "fileName": "..\\..\\tests\\features\\critical\\installment-purchase.feature",
+      "name": "Installment Purchase with KYC",
+      "tags": [
+        "@critical",
+        "@e2e",
+        "@installment",
+        "@kyc"
+      ],
+      "scenarios": [
+        {
+          "name": "Complete installment purchase flow with KYC approval",
+          "lineNumber": 12,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "installment feature is enabled",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "KYC service is operational",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@happy-path"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user \"installment.user@example.com\" is registered",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user has no previous installment plans",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "user logs in",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user selects car priced at \"$30,000\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user chooses \"12-month installment plan\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "installment calculator shows:",
+              "dataTable": [
+                [
+                  "Down Payment",
+                  "$6,000"
+                ],
+                [
+                  "Monthly Payment",
+                  "$2,100"
+                ],
+                [
+                  "Interest Rate",
+                  "5.5%"
+                ],
+                [
+                  "Total Amount",
+                  "$31,200"
+                ]
+              ]
+            },
+            {
+              "keyword": "When",
+              "text": "user accepts installment terms",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user proceeds to KYC verification",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user uploads required documents:",
+              "dataTable": [
+                [
+                  "document_type",
+                  "file"
+                ],
+                [
+                  "government_id",
+                  "valid_id.pdf"
+                ],
+                [
+                  "bank_statement",
+                  "bank_statement_3mo.pdf"
+                ],
+                [
+                  "proof_of_income",
+                  "payslip.pdf"
+                ]
+              ]
+            },
+            {
+              "keyword": "And",
+              "text": "user submits KYC application",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "KYC application status is \"PENDING_REVIEW\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user receives \"KYC submitted\" notification",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "admin reviews KYC documents",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin approves KYC with verification code \"KYC-APPROVED-12345\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "user receives \"KYC approved\" notification",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user can proceed with first payment",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "user makes down payment of \"$6,000\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "car is reserved for user",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "installment schedule is generated",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user can view payment schedule",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin can track installment progress",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "KYC rejection prevents installment purchase",
+          "lineNumber": 44,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "installment feature is enabled",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "KYC service is operational",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@kyc-rejection"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user \"rejected.user@example.com\" is logged in",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "user selects installment plan",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user uploads invalid KYC documents",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin reviews and rejects KYC with reason \"Insufficient income proof\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "user receives rejection notification",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user cannot proceed with installment purchase",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user is offered option to resubmit documents",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car returns to available inventory",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "Installment eligibility validation",
+          "lineNumber": 55,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "installment feature is enabled",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "KYC service is operational",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@validation"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user \"<email>\" with credit score <credit_score>",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "user attempts <duration> month installment for car priced at <car_price>",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "<outcome>",
+              "dataTable": null
+            }
+          ],
+          "examples": [
+            {
+              "header": [
+                "email",
+                "credit_score",
+                "duration",
+                "car_price",
+                "outcome"
+              ],
+              "rows": [
+                [
+                  "good@example.com",
+                  "750",
+                  "12",
+                  "$25,000",
+                  "eligible for installment"
+                ],
+                [
+                  "poor@example.com",
+                  "500",
+                  "12",
+                  "$25,000",
+                  "not eligible - low credit score"
+                ],
+                [
+                  "highincome@ex.com",
+                  "700",
+                  "24",
+                  "$50,000",
+                  "eligible with higher down payment required"
+                ],
+                [
+                  "noincome@ex.com",
+                  "600",
+                  "12",
+                  "$20,000",
+                  "not eligible - insufficient income"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "User tracks installment payments",
+          "lineNumber": 68,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "installment feature is enabled",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "KYC service is operational",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@payment-tracking"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user \"paying.user@example.com\" has active installment plan",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "3 payments have been made out of 12",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "user views payment dashboard",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "user sees:",
+              "dataTable": [
+                [
+                  "Paid",
+                  "3/12 payments"
+                ],
+                [
+                  "Amount Paid",
+                  "$6,300"
+                ],
+                [
+                  "Remaining",
+                  "$18,900"
+                ],
+                [
+                  "Next Due Date",
+                  "2024-02-15"
+                ]
+              ]
+            },
+            {
+              "keyword": "And",
+              "text": "user can download payment receipt for each transaction",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "Late payment triggers notifications",
+          "lineNumber": 80,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "installment feature is enabled",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "KYC service is operational",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@late-payment"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user \"late.user@example.com\" has installment plan",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "payment due date is \"2024-01-15\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "current date is \"2024-01-20\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "payment has not been received",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "system sends late payment reminder",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "late fee of \"$50\" is applied",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "grace period of 5 days remains before penalty",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "User settles installment plan early",
+          "lineNumber": 90,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "installment feature is enabled",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "KYC service is operational",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@early-settlement"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user \"earlysettle@example.com\" has 8 remaining payments",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "user chooses \"Settle Full Amount\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "system calculates early settlement amount with discount",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user can pay remaining balance in one transaction",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car ownership transfers immediately upon payment",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        }
+      ]
+    },
+    {
+      "category": "FEATURES",
+      "fileName": "..\\..\\tests\\features\\critical\\purchase-outright.feature",
+      "name": "Outright Car Purchase",
+      "tags": [
+        "@critical",
+        "@smoke",
+        "@e2e",
+        "@purchase"
+      ],
+      "scenarios": [
+        {
+          "name": "Successful outright purchase with credit card",
+          "lineNumber": 12,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "the car inventory is available",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "payment gateway is operational",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@happy-path",
+            "@smoke"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user \"john.doe@example.com\" is logged in",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user has no pending purchases",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "user searches for \"Toyota Camry 2023\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user selects the first car with VIN \"1HGBH41JXMN109186\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user clicks \"Buy Now\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user sees purchase summary with price \"$25,000\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user enters payment details:",
+              "dataTable": [
+                [
+                  "card_number",
+                  "4242424242424242"
+                ],
+                [
+                  "expiry",
+                  "12/25"
+                ],
+                [
+                  "cvv",
+                  "123"
+                ],
+                [
+                  "billing_zip",
+                  "90210"
+                ]
+              ]
+            },
+            {
+              "keyword": "And",
+              "text": "user confirms purchase",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "payment is processed successfully",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "purchase confirmation is displayed with order number",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car status is updated to \"SOLD\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car is removed from available inventory",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user receives order confirmation email within 2 minutes",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "admin is notified of new sale",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "Purchase validation for different payment methods",
+          "lineNumber": 33,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "the car inventory is available",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "payment gateway is operational",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@validation"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user \"jane.smith@example.com\" is logged in",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "user attempts to purchase car \"VIN-12345\" with <payment_method>",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "<outcome>",
+              "dataTable": null
+            }
+          ],
+          "examples": [
+            {
+              "header": [
+                "payment_method",
+                "outcome"
+              ],
+              "rows": [
+                [
+                  "credit_card",
+                  "purchase completes successfully"
+                ],
+                [
+                  "debit_card",
+                  "purchase completes successfully"
+                ],
+                [
+                  "expired_card",
+                  "error \"Card has expired\" is displayed"
+                ],
+                [
+                  "insufficient_funds",
+                  "error \"Insufficient funds\" is displayed"
+                ],
+                [
+                  "invalid_cvv",
+                  "error \"Invalid CVV\" is displayed"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Prevent double purchase of same car",
+          "lineNumber": 47,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "the car inventory is available",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "payment gateway is operational",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@negative"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user \"alice@example.com\" is logged in",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car \"VIN-98765\" is available",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "user starts purchase for car \"VIN-98765\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "another user \"bob@example.com\" simultaneously starts purchase for \"VIN-98765\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user \"alice@example.com\" completes payment first",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "car is sold to \"alice@example.com\"",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "user \"bob@example.com\" sees \"Car no longer available\" error",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "no double charge occurs",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "Purchase completes within acceptable time",
+          "lineNumber": 58,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "the car inventory is available",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "payment gateway is operational",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@performance"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user \"test@example.com\" is logged in",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "user purchases car with payment processing",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "entire purchase flow completes within 10 seconds",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "payment processing takes less than 3 seconds",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        },
+        {
+          "name": "Failed payment does not update inventory",
+          "lineNumber": 65,
+          "backgroundSteps": [
+            {
+              "keyword": "Given",
+              "text": "the car inventory is available",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "payment gateway is operational",
+              "dataTable": null
+            }
+          ],
+          "tags": [
+            "@rollback"
+          ],
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "user \"fail@example.com\" is logged in",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car \"VIN-FAIL123\" is available",
+              "dataTable": null
+            },
+            {
+              "keyword": "When",
+              "text": "user attempts purchase with payment that will fail",
+              "dataTable": null
+            },
+            {
+              "keyword": "Then",
+              "text": "payment fails with appropriate error",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "car \"VIN-FAIL123\" remains available",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "no order is created in system",
+              "dataTable": null
+            },
+            {
+              "keyword": "And",
+              "text": "no confirmation email is sent",
+              "dataTable": null
+            }
+          ],
+          "examples": []
+        }
+      ]
+    }
+  ]
+}

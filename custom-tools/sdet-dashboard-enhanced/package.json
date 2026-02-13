@@ -1,0 +1,25 @@
+{
+  "name": "sdet-dashboard-enhanced",
+  "version": "2.0.0",
+  "description": "Enhanced SDET Dashboard with NPM scripts, auto-scan, and advanced features",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "scan": "node gherkscanner.js"
+  },
+  "keywords": ["sdet", "testing", "cucumber", "dashboard", "automation"],
+  "author": "Emmanjuel Eko",
+  "license": "MIT",
+  "dependencies": {
+    "@cucumber/gherkin": "^27.0.0",
+    "@cucumber/messages": "^24.0.0",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "chokidar": "^3.5.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

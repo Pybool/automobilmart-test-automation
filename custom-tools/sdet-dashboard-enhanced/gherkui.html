@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automation Hub | QA Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #070a13;
+      --accent-blue: #3b82f6;
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --text-main: #e2e8f0;
+      --text-muted: #64748b;
+      --card-bg: rgba(255, 255, 255, 0.02);
+      --terminal-bg: #02040a;
+    }
+
+    .light-mode {
+      --bg-dark: #f8fafc;
+      --glass-border: rgba(0, 0, 0, 0.08);
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --card-bg: rgba(255, 255, 255, 0.8);
+      --terminal-bg: #1e293b;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      letter-spacing: -0.01em;
+      transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+    }
+
+    .glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+    }
+
+    .light-mode .glass {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .terminal-bg {
+      background: var(--terminal-bg);
+      font-family: "JetBrains Mono", monospace;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    #terminal {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      line-height: 1.6;
+      font-variant-ligatures: none;
+    }
+
+    .log-success {
+      color: #10b981;
+      font-weight: bold;
+    }
+
+    .log-error {
+      color: #ef4444;
+      font-weight: bold;
+    }
+
+    .log-warning {
+      color: #f59e0b;
+    }
+
+    .log-keyword {
+      color: #3b82f6;
+      font-weight: 600;
+    }
+
+    .log-dim {
+      color: #64748b;
+    }
+
+    .feature-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .feature-card:hover {
+      border-color: rgba(59, 130, 246, 0.4);
+      background: var(--card-bg);
+      transform: translateY(-4px);
+    }
+
+    .btn-run {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      transition: all 0.2s ease;
+      color: white !important;
+    }
+
+    .btn-run:hover {
+      filter: brightness(1.1);
+      transform: scale(1.02);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .step-line {
+      border-left: 2px solid rgba(59, 130, 246, 0.15);
+      margin-left: 0.75rem;
+      padding-left: 1.5rem;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(120, 120, 120, 0.2);
+      border-radius: 10px;
+    }
+
+    @keyframes pulse-border {
+
+      0%,
+      100% {
+        border-color: rgba(59, 130, 246, 0.2);
+      }
+
+      50% {
+        border-color: rgba(59, 130, 246, 0.6);
+      }
+    }
+
+    .running-border {
+      animation: pulse-border 2s infinite;
+    }
+
+    .finished-border {
+      border-color: rgba(16, 185, 129, 0.4) !important;
+    }
+
+    .light-mode .text-white {
+      color: #0f172a !important;
+    }
+
+    .light-mode .text-slate-300 {
+      color: #334155 !important;
+    }
+
+    .light-mode .text-slate-500 {
+      color: #64748b !important;
+    }
+
+    /* Gherkin Table Styles */
+    .gherkin-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 11px;
+      margin-top: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .gherkin-table th {
+      background: rgba(59, 130, 246, 0.1);
+      color: #3b82f6;
+      text-align: left;
+      padding: 8px 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .gherkin-table td {
+      padding: 8px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+    }
+
+    #stats-bar {
+      position: absolute;
+      right: 0;
+      top: -20px;
+    }
+
+    .text-sm {
+      font-family:
+        ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+    }
+    
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .spinning {
+      animation: spin 1s linear infinite;
+    }
+  </style>
+</head>
+
+<body class="p-6 md:p-12 min-h-screen">
+  <div class="max-w-7xl mx-auto">
+    <header style="position: relative"
+      class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8">
+      <div id="stats-bar" class="flex gap-6 mb-12 overflow-x-auto pb-2"></div>
+
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-900/20">
+            <i class="fa-solid fa-microscope text-white text-[10px]"></i>
+          </div>
+          <span class="text-blue-500 font-bold tracking-[0.2em] text-[10px] uppercase">Sweetgherk Automated Suite</span>
+        </div>
+        <h1 class="text-4xl font-extrabold text-white tracking-tight">
+          Feature Explorer
+        </h1>
+
+        <p class="text-slate-500 text-sm mt-2 font-medium flex items-center gap-4">
+          <span>Visualizing
+            <span class="text-slate-400">tests/runtime/features</span></span>
+          <span id="lastUpdatedStatus"
+            class="bg-emerald-500/10 text-emerald-500/80 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-emerald-500/10">
+          </span>
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 w-full md:w-auto">
+        <button onclick="toggleTheme()"
+          class="glass px-5 py-3 rounded-2xl text-sm font-bold hover:bg-white/5 transition flex items-center gap-2 group border-white/5">
+          <i id="themeIcon" class="fa-solid fa-moon text-blue-400"></i>
+        </button>
+
+        <div class="relative flex-grow md:flex-initial md:w-72">
+          <i style="z-index: 1"
+            class="fa fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+          <input type="text" id="searchInput" placeholder="Search features, files, or scenarios..."
+            class="glass w-full pl-12 pr-5 py-3 rounded-2xl outline-none focus:ring-2 ring-blue-500/30 text-sm transition-all border-white/5 text-inherit" />
+        </div>
+
+        <div class="relative">
+          <i class="fa-solid fa-layer-group absolute left-4 top-1/2 -translate-y-1/2 text-blue-400 text-xs z-10"></i>
+          <select id="profileSelect"
+            class="glass pl-10 pr-10 py-3 rounded-2xl text-sm font-bold bg-transparent border-white/10 text-inherit outline-none cursor-pointer appearance-none relative">
+            <option value="web" class="bg-slate-900 text-white">
+              WEB ONLY
+            </option>
+            <option value="mobile" class="bg-slate-900 text-white">
+              MOBILE ONLY
+            </option>
+            <option value="all" class="bg-slate-900 text-white">
+              ALL PROFILES
+            </option>
+          </select>
+        </div>
+
+        <button onclick="rescan()"
+          class="glass px-5 py-3 rounded-2xl text-sm font-bold hover:bg-white/5 transition flex items-center gap-2 shrink-0 group">
+          <i id="scanIcon"
+            class="fa-solid fa-arrows-rotate text-slate-400 group-hover:text-blue-400 transition-colors"></i>
+        </button>
+      </div>
+    </header>
+
+    <div id="feature-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+  </div>
+
+  <!-- Add this section after your features section -->
+  <div id="scriptsSection" class="glass p-6 max-w-7xl mx-auto rounded-2xl mt-6 mb-6">
+    <h2 class="text-xl font-bold mb-4">
+      <i class="fas fa-terminal mr-2"></i> NPM Scripts
+    </h2>
+    <div id="scriptsGrid" class="grid grid-cols-3 gap-4">
+      <!-- Scripts loaded here -->
+    </div>
+  </div>
+
+  <div id="terminalModal"
+    class="fixed inset-0 bg-black/90 backdrop-blur-xl hidden z-[100] flex items-center justify-center p-4 md:p-12 transition-all duration-300">
+    <div id="terminalContainer"
+      class="glass w-full max-w-6xl h-full max-h-[85vh] rounded-[1.5rem] flex flex-col overflow-hidden border-blue-500/20 running-border shadow-2xl">
+      <div class="p-8 border-b border-white/5 bg-white/[0.01] flex justify-between items-center">
+        <div class="flex items-center gap-4">
+          <div id="terminalStatusIndicator" class="w-3 h-3 rounded-full bg-blue-500 animate-ping"></div>
+          <div>
+            <h3 class="font-mono text-white font-bold tracking-tight">
+              <i class="fa-solid fa-terminal mr-2"></i>Sweetgherk Live
+              Execution Logs
+            </h3>
+            <p id="terminalStatus" class="text-blue-400 text-[10px] font-black uppercase tracking-widest mt-0.5">
+              Initializing...
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="minimizeTerminal()"
+            class="bg-white/5 hover:bg-white/10 text-slate-400 p-3 rounded-xl transition-all">
+            <i class="fa-solid fa-down-left-and-up-right-to-center text-xs"></i>
+          </button>
+          <button id="rerunBtn" onclick="triggerExecution(lastCommandPayload)"
+            class="bg-white/5 hover:bg-green-500/20 hover:text-green-400 text-slate-400 px-6 py-2.5 rounded-xl text-[10px] font-bold transition-all uppercase tracking-wider">
+            <i id="rerunIcon"
+              class="fa-solid fa-arrows-rotate text-slate-400 group-hover:text-blue-400 transition-colors"></i>
+            Rerun
+          </button>
+          <button onclick="closeTerminal()"
+            class="bg-white/5 hover:bg-red-500/20 hover:text-red-400 text-slate-400 px-6 py-2.5 rounded-xl text-[10px] font-bold transition-all uppercase tracking-widest">
+            Terminate & Close
+          </button>
+        </div>
+      </div>
+      <div id="terminal"
+        class="terminal-bg p-8 grow overflow-y-auto text-[13px] text-blue-50/90 leading-relaxed font-mono"></div>
+    </div>
+  </div>
+
+  <div id="minimizedTerminal" onclick="maximizeTerminal()"
+    class="fixed bottom-8 right-8 z-[110] hidden cursor-pointer group">
+    <div id="miniWidgetContent"
+      class="glass px-6 py-4 rounded-2xl flex items-center gap-4 border-blue-500/40 running-border shadow-2xl bg-slate-900/80">
+      <div class="relative">
+        <div id="miniPing" class="w-2.5 h-2.5 rounded-full bg-blue-500 animate-ping"></div>
+        <div id="miniDot" class="absolute inset-0 w-2.5 h-2.5 rounded-full bg-blue-500"></div>
+      </div>
+      <div class="flex flex-col">
+        <span id="miniStatusLabel" class="text-[10px] font-black text-blue-400 uppercase tracking-widest">Test
+          Running</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="detailsModal"
+    class="fixed inset-0 bg-black/80 backdrop-blur-md hidden z-50 flex items-center justify-center p-4">
+    <div
+      class="glass max-w-5xl w-full max-h-[90vh] rounded-[2.5rem] flex flex-col overflow-hidden border-white/10 shadow-2xl">
+      <div class="p-10 pb-6 flex justify-between items-start border-b border-white/5">
+        <div id="modalHeaderContent"></div>
+        <button onclick="closeModal()" class="text-slate-500 hover:text-white transition-all p-2">
+          <i class="fa-solid fa-xmark text-2xl"></i>
+        </button>
+      </div>
+      <div id="modalBodyContent" class="p-10 pt-6 overflow-y-auto grow space-y-8"></div>
+    </div>
+  </div>
+
+  <script>
+    let rawData = [];
+    let lastCommandPayload = null;
+    let terminalState = "idle";
+
+    const rerunBtn = document.getElementById("rerunBtn");
+    const scanIcon = document.getElementById("rerunIcon");
+
+    async function loadScripts() {
+      const response = await fetch('/api/scripts');
+      const { scripts } = await response.json();
+
+      document.getElementById('scriptsGrid').innerHTML = scripts.map(script => `
+    <div class="glass p-4 rounded-lg">
+      <div class="flex justify-between items-center mb-2">
+        <span class="font-semibold">${script.name}</span>
+        <button onclick="runScript('${script.name}')" class="bg-blue-500 px-3 py-1 rounded">
+          <i class="fas fa-play"></i> Run
+        </button>
+      </div>
+      <code class="text-xs text-gray-400">${script.command}</code>
+    </div>
+  `).join('');
+    }
+
+    async function runScript(scriptName) {
+      await fetch('/api/scripts/run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ scriptName })
+      });
+    }
+
+    // Load on page ready
+    window.addEventListener('load', loadScripts);
+
+    function updateButtonState() {
+      const running = terminalState === "running";
+      rerunBtn.disabled = running;
+
+      if (running) {
+        scanIcon.classList.add("spinning");
+        rerunBtn.style.opacity = '0.4'
+      } else {
+        scanIcon.classList.remove("spinning");
+        rerunBtn.style.opacity = '1'
+      }
+    }
+
+    function toggleTheme() {
+      const body = document.body;
+      const icon = document.getElementById("themeIcon");
+      const isLight = body.classList.toggle("light-mode");
+      icon.classList.toggle("fa-moon", !isLight);
+      icon.classList.toggle("fa-sun", isLight);
+      localStorage.setItem("theme", isLight ? "light" : "dark");
+    }
+
+    if (localStorage.getItem("theme") === "light") toggleTheme();
+
+    function formatLog(text) {
+      let formatted = text.replace(/\x1B\[[0-9;]*[mK]/g, "");
+      formatted = formatted
+        .replace(/(✔|Passed|PASSED)/gi, '<span class="log-success">$1</span>')
+        .replace(
+          /(✖|Fail|FAILED|Error|Multiple step definitions)/gi,
+          '<span class="log-error">$1</span>',
+        )
+        .replace(
+          /(Scenario:|Given|Then|When|And|But)/g,
+          '<span class="log-keyword">$1</span>',
+        )
+        .replace(
+          /(Undefined|skipped|pending|\?)/gi,
+          '<span class="log-warning">$1</span>',
+        )
+        .replace(/(#.*)/g, '<span class="log-dim">$1</span>');
+      return formatted;
+    }
+
+    function updateMinimizedState(isFinished) {
+      const miniStatusLabel = document.getElementById("miniStatusLabel");
+      const miniDot = document.getElementById("miniDot");
+      const miniPing = document.getElementById("miniPing");
+      const miniWidget = document.getElementById("miniWidgetContent");
+
+      if (isFinished) {
+        terminalState = "idle";
+        updateButtonState();
+        miniStatusLabel.innerText = "Execution Finished";
+        miniStatusLabel.classList.replace(
+          "text-blue-400",
+          "text-emerald-400",
+        );
+        miniDot.classList.replace("bg-blue-500", "bg-emerald-500");
+        miniPing.classList.replace("bg-blue-500", "bg-emerald-500");
+        miniPing.classList.remove("animate-ping");
+        miniWidget.classList.remove("running-border");
+        miniWidget.classList.add("finished-border");
+      } else {
+        miniStatusLabel.innerText = "Test Running";
+        miniStatusLabel.classList.remove("text-emerald-400");
+        miniStatusLabel.classList.add("text-blue-400");
+        miniDot.classList.remove("bg-emerald-500");
+        miniDot.classList.add("bg-blue-500");
+        miniPing.classList.remove("bg-emerald-500");
+        miniPing.classList.add("bg-blue-500");
+        miniPing.classList.add("animate-ping");
+        miniWidget.classList.add("running-border");
+        miniWidget.classList.remove("finished-border");
+      }
+    }
+
+    function setTerminalFinished(isFinished) {
+      const container = document.getElementById("terminalContainer");
+      const miniWidget = document.getElementById("miniWidgetContent");
+      const status = document.getElementById("terminalStatus");
+      const miniStatus = document.getElementById("miniStatusLabel");
+      const indicator = document.getElementById("terminalStatusIndicator");
+      const miniDot = document.getElementById("miniDot");
+      const miniPing = document.getElementById("miniPing");
+
+      if (isFinished) {
+        // Change Main Terminal to Green
+        terminalState = "idle";
+        updateButtonState();
+        container.classList.remove("running-border", "border-blue-500/20");
+        container.classList.add("finished-border");
+        status.innerText = "Execution Finished";
+        status.classList.replace("text-blue-400", "text-emerald-400");
+        indicator.classList.remove("animate-ping", "bg-blue-500");
+        indicator.classList.add("bg-emerald-500");
+
+        // Change Mini Widget to Green
+        miniWidget.classList.replace(
+          "border-blue-500/40",
+          "border-emerald-500/40",
+        );
+        miniWidget.classList.remove("running-border");
+        miniStatus.innerText = "Test Finished";
+        miniStatus.classList.replace("text-blue-400", "text-emerald-400");
+        miniDot.classList.replace("bg-blue-500", "bg-emerald-500");
+        miniPing.classList.add("hidden");
+      } else {
+        // Reset to Running (Blue)
+        terminalState = "running";
+        updateButtonState();
+        container.classList.add("running-border", "border-blue-500/20");
+        container.classList.remove("finished-border");
+        status.innerText = `${terminalState}...`.toUpperCase();
+        status.classList.replace("text-emerald-400", "text-blue-400");
+        indicator.classList.add("animate-ping", "bg-blue-500");
+        indicator.classList.remove("bg-emerald-500");
+
+        miniWidget.classList.replace(
+          "border-emerald-500/40",
+          "border-blue-500/40",
+        );
+        miniWidget.classList.add("running-border");
+        miniStatus.innerText = "Test Running";
+        miniStatus.classList.replace("text-emerald-400", "text-blue-400");
+        miniDot.classList.replace("bg-emerald-500", "bg-blue-500");
+        miniPing.classList.remove("hidden");
+      }
+    }
+
+    const eventSource = new EventSource("/api/logs");
+    eventSource.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      const terminal = document.getElementById("terminal");
+      const div = document.createElement("div");
+      div.innerHTML = formatLog(data.msg);
+      terminal.appendChild(div);
+      terminal.scrollTop = terminal.scrollHeight;
+
+      if (data.target) {
+        const cardId = btoa(data.target);
+        const card = document.getElementById(`card-${cardId}`);
+        document
+          .querySelectorAll(".active-run")
+          .forEach((el) =>
+            el.classList.remove("active-run", "ring-2", "ring-blue-500"),
+          );
+        if (card) card.classList.add("active-run", "ring-2", "ring-blue-500");
+      }
+      if (data.msg.includes("FINISHED")) {
+        const status = document.getElementById("terminalStatus");
+        const indicator = document.getElementById("terminalStatusIndicator");
+        const container = document.getElementById("terminalContainer");
+        status.innerText = "Execution Finished";
+        status.classList.replace("text-blue-400", "text-emerald-400");
+        indicator.classList.replace("bg-blue-500", "bg-emerald-500");
+        indicator.classList.remove("animate-ping");
+        container.classList.remove("running-border");
+        container.classList.add("finished-border");
+        updateMinimizedState(true);
+      }
+    };
+
+    async function init() {
+      try {
+        const response = await fetch("/data.json");
+        const json = await response.json();
+
+        rawData = json.features;
+        render(rawData);
+        if (json.lastUpdated) startLiveUpdate(json.lastUpdated);
+
+        const statsBar = document.getElementById("stats-bar");
+        const stats = json.stats;
+        statsBar.innerHTML = `
+            <div class="glass px-6 py-4 rounded-2xl border-white/5 flex flex-col min-w-[140px]">
+                <span class="text-slate-500 text-[10px] font-black uppercase tracking-widest">Features</span>
+                <span class="text-2xl font-extrabold text-white">${stats.featureCount}</span>
+            </div>
+            <div class="glass px-6 py-4 rounded-2xl border-white/5 flex flex-col min-w-[140px]">
+                <span class="text-slate-500 text-[10px] font-black uppercase tracking-widest">Scenarios</span>
+                <span class="text-2xl font-extrabold text-white">${stats.scenarioCount}</span>
+            </div>
+            <div class="glass px-6 py-4 rounded-2xl border-white/5 flex flex-col min-w-[140px]">
+                <span class="text-blue-500 text-[10px] font-black uppercase tracking-widest">Status</span>
+                <span class="text-xl font-extrabold text-emerald-400 flex items-center gap-2">
+                    Ready <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                </span>
+            </div>
+        `;
+        updateButtonState();
+      } catch (err) {
+        console.error("Init error:", err);
+      }
+    }
+
+    function displayTimestamp(isoString) {
+      const date = new Date(isoString);
+      const formatted = date.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+
+      // Find or create a small badge in your header
+      const statusEl = document.getElementById("lastUpdatedStatus");
+      if (statusEl) {
+        statusEl.innerHTML = `<i class="fa-regular fa-clock mr-1"></i> Last Sync: ${formatted}`;
+      }
+    }
+
+    function timeAgo(dateString) {
+      const now = new Date();
+      const past = new Date(dateString);
+      const seconds = Math.floor((now - past) / 1000);
+
+      if (seconds < 60) return "Just now";
+      const minutes = Math.floor(seconds / 60);
+      if (minutes < 60) return `${minutes}m ago`;
+      const hours = Math.floor(minutes / 60);
+      if (hours < 24) return `${hours}h ago`;
+      return past.toLocaleDateString();
+    }
+
+    // Update the display live
+    function startLiveUpdate(isoString) {
+      const el = document.getElementById("lastUpdatedStatus");
+      const update = () => {
+        el.innerHTML = `<i class="fa-solid fa-clock-rotate-left mr-1.5"></i> ${timeAgo(isoString)}`;
+      };
+      update();
+      setInterval(update, 30000); // Refresh every 30 seconds
+    }
+
+    async function rescan() {
+      const icon = document.getElementById("scanIcon");
+      icon.classList.add("fa-spin");
+      await fetch("/api/scan", { method: "POST" });
+      setTimeout(() => location.reload(), 600);
+    }
+
+    function minimizeTerminal() {
+      document.getElementById("terminalModal").classList.add("hidden");
+      document.getElementById("minimizedTerminal").classList.remove("hidden");
+    }
+
+    function maximizeTerminal() {
+      document.getElementById("terminalModal").classList.remove("hidden");
+      document.getElementById("minimizedTerminal").classList.add("hidden");
+    }
+
+    function closeTerminal() {
+      document.getElementById("terminalModal").classList.add("hidden");
+      document.getElementById("minimizedTerminal").classList.add("hidden");
+    }
+
+    async function triggerExecution(payload) {
+      lastCommandPayload = payload;
+      document.getElementById("terminal").innerHTML =
+        `<div class="log-dim">[${new Date().toLocaleTimeString()}] Initializing...</div>`;
+      document.getElementById("terminalModal").classList.remove("hidden");
+      updateMinimizedState(false);
+      setTerminalFinished(false);
+      await fetch("/api/run-test", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      terminalState = "running";
+      updateButtonState();
+    }
+
+    function runTest(featureName, scenarioName = null) {
+      const profile =
+        document.getElementById("profileSelect")?.value || "web";
+      triggerExecution({ featureName, scenarioName, profile });
+    }
+
+    function runByTag(tagName) {
+      const profile =
+        document.getElementById("profileSelect")?.value || "web";
+      triggerExecution({ tag: tagName, profile });
+    }
+
+    //"Run Scenario" button click handler
+    function runSingleScenario(fileName, line) {
+      console.log(fileName, line);
+      const identifier = `${fileName}:${line}`;
+      triggerExecution({ target: identifier });
+    }
+
+    function closeModal() {
+      document.getElementById("detailsModal").classList.add("hidden");
+    }
+
+    function toggleSteps(btn, sIdx) {
+      const extra = document.getElementById(`extra-steps-${sIdx}`);
+      const isHidden = extra.classList.contains("hidden");
+      extra.classList.toggle("hidden");
+      btn.innerHTML = isHidden
+        ? `<i class="fa-solid fa-minus mr-1"></i> SHOW LESS`
+        : `<i class="fa-solid fa-plus mr-1"></i> SHOW ${extra.dataset.count} MORE STEPS`;
+    }
+
+    // Helper to render DataTables (CSS properties/Styles)
+    function renderDataTable(table) {
+      if (!table) return "";
+      return `
+    <div class="ml-[80px] mt-2 mb-4 overflow-x-auto">
+        <table class="gherkin-table">
+            <tbody>
+                ${table
+          .map(
+            (row) => `
+                    <tr>
+                        ${row.map((cell) => `<td class="border border-white/5 px-3 py-1.5 text-[11px] font-mono text-blue-300/80 bg-black/20">${cell}</td>`).join("")}
+                    </tr>
+                `,
+          )
+          .join("")}
+            </tbody>
+        </table>
+    </div>`;
+    }
+
+    // Helper to render Scenario Outline Examples
+    function renderExampleTable(ex) {
+      return `
+    <div class="mt-8 pt-6 border-t border-white/5">
+        <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest block mb-4">Examples</span>
+        <div class="overflow-x-auto">
+            <table class="gherkin-table w-full">
+                <thead>
+                    <tr class="bg-blue-500/5">
+                        ${ex.header.map((h) => `<th class="border border-white/10 px-4 py-2 text-left text-[10px] font-black text-blue-400 uppercase tracking-tighter">${h}</th>`).join("")}
+                    </tr>
+                </thead>
+                <tbody>
+                    ${ex.rows
+          .map(
+            (row) => `
+                        <tr>
+                            ${row.map((c) => `<td class="border border-white/5 px-4 py-2 text-[11px] text-slate-400 font-mono">${c}</td>`).join("")}
+                        </tr>
+                    `,
+          )
+          .join("")}
+                </tbody>
+            </table>
+        </div>
+    </div>`;
+    }
+
+    // Helper to render a single step with its potential table
+    function renderStep(step) {
+      return `
+    <div class="step-container">
+        <div class="flex gap-5 text-sm">
+            <span class="text-blue-500/60 font-black min-w-[60px] text-right uppercase text-[9px] pt-1">${step.keyword}</span>
+            <span class="text-slate-300">${step.text}</span>
+        </div>
+        ${renderDataTable(step.dataTable)}
+    </div>`;
+    }
+
+    function showSteps(featureIndex) {
+      const feat = rawData[featureIndex];
+      const modal = document.getElementById("detailsModal");
+      const header = document.getElementById("modalHeaderContent");
+      const body = document.getElementById("modalBodyContent");
+
+      header.innerHTML = `
+        <div class="flex flex-col">
+            <span class="text-blue-500 text-[10px] font-black tracking-[0.3em] uppercase bg-blue-500/10 px-3 py-1 rounded-full w-fit mb-4">
+                <i class="fa-solid fa-folder-open mr-1"></i> ${feat.category}
+            </span>
+            <h2 class="text-4xl font-extrabold text-white tracking-tight">${feat.name}</h2>
+            <p class="text-slate-500 font-mono text-xs mt-2">${feat.fileName}</p>
+        </div>`;
+
+      body.innerHTML = `<div class="space-y-6">${feat.scenarios
+        .map((s, sIdx) => {
+          const limit = 5;
+          const initial = s.steps.slice(0, limit);
+          const extra = s.steps.slice(limit);
+
+          return `
+        <div class="glass p-8 rounded-3xl border-white/5 bg-white/[0.01]">
+            <div class="flex justify-between items-start mb-8 gap-4">
+                <div>
+                    <div class="flex flex-wrap gap-2 mb-2">
+                        ${s.tags
+              .map(
+                (tag) => `
+                            <button onclick="runByTag('${tag}')" class="text-[8px] font-bold px-2 py-0.5 rounded transition-all ${tag.includes("smoke") ? "bg-red-500/10 text-red-400 border border-red-500/20" : "bg-slate-800 text-slate-400"}">
+                                #${tag.toUpperCase()}
+                            </button>
+                        `,
+              )
+              .join("")}
+                    </div>
+                    <h4 class="text-xl font-bold text-white">${s.name}</h4>
+                </div>
+                <button onclick="runSingleScenario('${feat.fileName}', '${s.lineNumber}')" class="btn-run px-6 py-2.5 rounded-xl text-[10px] font-black text-white uppercase">
+                    <i class="fa-solid fa-play mr-2"></i> RUN
+                </button>
+                
+            </div>
+            
+            <div class="step-line space-y-4">
+                ${s.backgroundSteps && s.backgroundSteps.length > 0
+              ? `
+                <div class="mb-6 opacity-70">
+                    <div class="text-[8px] font-black text-slate-500 uppercase tracking-[0.2em] mb-3 ml-2 italic">Background</div>
+                    <div class="space-y-3 border-l-2 border-slate-700/50 ml-1">
+                        ${s.backgroundSteps.map((step) => renderStep(step)).join("")}
+                    </div>
+                </div>
+                <div class="text-[8px] font-black text-slate-500 uppercase tracking-[0.2em] mb-3 ml-2 italic">Scenario Steps</div>
+            `
+              : ""
+            }
+                ${initial.map((step) => renderStep(step)).join("")}
+                
+                ${extra.length > 0
+              ? `
+                    <div id="extra-steps-${sIdx}" class="hidden space-y-4 pt-4" data-count="${extra.length}">
+                        ${extra.map((step) => renderStep(step)).join("")}
+                    </div>
+                    <button onclick="toggleSteps(this, ${sIdx})" class="mt-6 text-[9px] font-black text-blue-500 tracking-[0.2em] uppercase">
+                        <i class="fa-solid fa-plus mr-1"></i> Show ${extra.length} more steps
+                    </button>
+                `
+              : ""
+            }
+            </div>
+
+            ${s.examples && s.examples.length > 0 ? s.examples.map((ex) => renderExampleTable(ex)).join("") : ""}
+        </div>`;
+        })
+        .join("")}</div>`;
+
+      modal.classList.remove("hidden");
+    }
+
+    function render(data) {
+      const grid = document.getElementById("feature-grid");
+      grid.innerHTML = data
+        .map(
+          (feat, idx) => `
+                <div class="feature-card glass p-8 rounded-[2rem] flex flex-col group border-white/5">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-[9px] font-black tracking-[0.2em] text-blue-400 bg-blue-400/10 px-3 py-1 rounded-lg uppercase"><i class="fa-solid fa-cube mr-1"></i> ${feat.category}</span>
+                        <button onclick="runTest('${feat.name}')" class="text-[9px] font-bold text-slate-500 hover:text-white transition uppercase tracking-widest"><i class="fa-solid fa-bolt mr-1"></i> Run All</button>
+                    </div>
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition cursor-pointer" onclick="showSteps(${idx})">${feat.name}</h3>
+                        <p class="text-[10px] font-mono text-slate-500 mt-1">${feat.fileName}</p>
+                    </div>
+                    <div class="space-y-4 mb-8">
+                        ${feat.scenarios
+              .slice(0, 4)
+              .map(
+                (s) => `
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-1.5 h-1.5 rounded-full ${s.tags.some((t) => t.includes("smoke")) ? "bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.6)]" : "bg-slate-700"}"></div>
+                                    <span class="text-[11px] text-slate-300 truncate font-medium">${s.name}</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 ml-[1.1rem]">
+                                    ${s.tags
+                    .map(
+                      (tag) => `
+                                        <button onclick="event.stopPropagation(); runByTag('${tag}')" class="text-[7px] font-black uppercase tracking-wider hover:text-blue-400 transition-colors ${tag.includes("smoke") ? "text-red-400/80" : "text-slate-500"}">
+                                            #${tag.replace("@", "")}
+                                        </button>
+                                    `,
+                    )
+                    .join("")}
+                            </div>
+                        `,
+              )
+              .join("")}
+                        ${feat.scenarios.length > 4 ? `<p class="text-[10px] text-slate-500 font-bold pl-4">+ ${feat.scenarios.length - 4} more scenarios</p>` : ""}
+                    </div>
+                    <button onclick="showSteps(${idx})" class="mt-auto w-full py-4 rounded-2xl bg-white/[0.03] border border-white/5 text-[10px] font-black tracking-widest hover:bg-white/10 transition uppercase">View Details</button>
+                </div>`,
+        )
+        .join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      const term = e.target.value.toLowerCase();
+      const filtered = rawData.filter((f) => {
+        const matchFeature = f.name.toLowerCase().includes(term);
+        const matchCategory = f.category.toLowerCase().includes(term);
+        const matchFile = f.fileName.toLowerCase().includes(term);
+        const matchScenario = f.scenarios.some((s) =>
+          s.name.toLowerCase().includes(term),
+        );
+        return matchFeature || matchCategory || matchFile || matchScenario;
+      });
+      render(filtered);
+    });
+
+    init();
+  </script>
+</body>
+
+</html>

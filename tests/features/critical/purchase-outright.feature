@@ -8,7 +8,7 @@ Feature: Outright Car Purchase
     Given the car inventory is available
     And payment gateway is operational
 
-  @happy-path
+  @happy-path @smoke
   Scenario: Successful outright purchase with credit card
     Given user "john.doe@example.com" is logged in
     And user has no pending purchases

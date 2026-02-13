@@ -1,0 +1,61 @@
+<!-- ADD THIS TO gherkui.html AFTER THE MAIN HEADER -->
+
+<!-- Enhanced Navigation Tabs -->
+<div class="flex space-x-2 mb-6">
+  <button data-tab="features" class="px-6 py-3 rounded-lg bg-blue-500 text-white font-bold transition">
+    <i class="fas fa-file-alt mr-2"></i> Features
+  </button>
+  <button data-tab="scripts" class="px-6 py-3 rounded-lg text-gray-400 hover:text-white font-bold transition">
+    <i class="fas fa-terminal mr-2"></i> Scripts
+  </button>
+  <button data-tab="analytics" class="px-6 py-3 rounded-lg text-gray-400 hover:text-white font-bold transition">
+    <i class="fas fa-chart-line mr-2"></i> Analytics
+  </button>
+  <button data-tab="history" class="px-6 py-3 rounded-lg text-gray-400 hover:text-white font-bold transition">
+    <i class="fas fa-history mr-2"></i> History
+  </button>
+</div>
+
+<!-- Features Tab (existing content) -->
+<div data-tab-content="features">
+  <!-- Your existing feature grid goes here -->
+</div>
+
+<!-- Scripts Tab (NEW) -->
+<div data-tab-content="scripts" class="hidden">
+  <div class="glass p-6 rounded-2xl">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold">
+        <i class="fas fa-terminal mr-2"></i> NPM Scripts
+      </h2>
+      <button onclick="ScriptsManager.load()" class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded-lg">
+        <i class="fas fa-sync mr-2"></i> Refresh
+      </button>
+    </div>
+    <div id="scriptsGrid" class="grid grid-cols-1 gap-6">
+      <p class="text-gray-400">Loading scripts...</p>
+    </div>
+  </div>
+</div>
+
+<!-- Analytics Tab (NEW) -->
+<div data-tab-content="analytics" class="hidden">
+  <div id="analyticsContent">
+    <p class="text-gray-400">Loading analytics...</p>
+  </div>
+</div>
+
+<!-- History Tab (NEW) -->
+<div data-tab-content="history" class="hidden">
+  <div class="glass p-6 rounded-2xl">
+    <h2 class="text-2xl font-bold mb-6">
+      <i class="fas fa-history mr-2"></i> Test Execution History
+    </h2>
+    <div id="historyContent">
+      <p class="text-gray-400">Loading history...</p>
+    </div>
+  </div>
+</div>
+
+<!-- ADD THIS BEFORE CLOSING </body> tag -->
+<script src="enhancements.js"></script>

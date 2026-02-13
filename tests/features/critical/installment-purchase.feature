@@ -16,17 +16,17 @@ Feature: Installment Purchase with KYC
     And user selects car priced at "$30,000"
     And user chooses "12-month installment plan"
     Then installment calculator shows:
-      | Down Payment        | $6,000   |
-      | Monthly Payment     | $2,100   |
-      | Interest Rate       | 5.5%     |
-      | Total Amount        | $31,200  |
+      | Down Payment    | $6,000  |
+      | Monthly Payment | $2,100  |
+      | Interest Rate   | 5.5%    |
+      | Total Amount    | $31,200 |
     When user accepts installment terms
     And user proceeds to KYC verification
     And user uploads required documents:
-      | document_type     | file                    |
-      | government_id     | valid_id.pdf            |
-      | bank_statement    | bank_statement_3mo.pdf  |
-      | proof_of_income   | payslip.pdf             |
+      | document_type   | file                   |
+      | government_id   | valid_id.pdf           |
+      | bank_statement  | bank_statement_3mo.pdf |
+      | proof_of_income | payslip.pdf            |
     And user submits KYC application
     Then KYC application status is "PENDING_REVIEW"
     And user receives "KYC submitted" notification
@@ -58,11 +58,11 @@ Feature: Installment Purchase with KYC
     Then <outcome>
 
     Examples:
-      | email              | credit_score | duration | car_price | outcome                                    |
-      | good@example.com   | 750          | 12       | $25,000   | eligible for installment                   |
-      | poor@example.com   | 500          | 12       | $25,000   | not eligible - low credit score            |
-      | highincome@ex.com  | 700          | 24       | $50,000   | eligible with higher down payment required |
-      | noincome@ex.com    | 600          | 12       | $20,000   | not eligible - insufficient income         |
+      | email             | credit_score | duration | car_price | outcome                                    |
+      | good@example.com  | 750          | 12       | $25,000   | eligible for installment                   |
+      | poor@example.com  | 500          | 12       | $25,000   | not eligible - low credit score            |
+      | highincome@ex.com | 700          | 24       | $50,000   | eligible with higher down payment required |
+      | noincome@ex.com   | 600          | 12       | $20,000   | not eligible - insufficient income         |
 
   @payment-tracking
   Scenario: User tracks installment payments
@@ -70,10 +70,10 @@ Feature: Installment Purchase with KYC
     And 3 payments have been made out of 12
     When user views payment dashboard
     Then user sees:
-      | Paid           | 3/12 payments   |
-      | Amount Paid    | $6,300          |
-      | Remaining      | $18,900         |
-      | Next Due Date  | 2024-02-15      |
+      | Paid          | 3/12 payments |
+      | Amount Paid   | $6,300        |
+      | Remaining     | $18,900       |
+      | Next Due Date | 2024-02-15    |
     And user can download payment receipt for each transaction
 
   @late-payment

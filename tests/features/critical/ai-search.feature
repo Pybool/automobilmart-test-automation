@@ -14,10 +14,10 @@ Feature: AI-Powered Vehicle Search
     Given user is on homepage
     When user enters search query "fuel-efficient sedan under $20k for daily commute"
     Then AI processes query and extracts:
-      | vehicle_type   | sedan           |
-      | price_range    | < $20,000       |
-      | fuel_economy   | high            |
-      | use_case       | daily commute   |
+      | vehicle_type | sedan         |
+      | price_range  | < $20,000     |
+      | fuel_economy | high          |
+      | use_case     | daily commute |
     And search returns top 10 most relevant cars
     And results are ranked by relevance score
     And each result shows relevance explanation
@@ -40,12 +40,12 @@ Feature: AI-Powered Vehicle Search
     And at least 80% of results are relevant
 
     Examples:
-      | query                                      | expected_type       |
-      | family car with good safety ratings        | SUV or Minivan      |
-      | sporty convertible for weekend drives      | Convertible/Coupe   |
-      | eco-friendly car with low emissions        | Hybrid or Electric  |
-      | budget-friendly car for first-time buyer   | Compact/Economy     |
-      | truck for hauling construction materials   | Pickup Truck        |
+      | query                                    | expected_type      |
+      | family car with good safety ratings      | SUV or Minivan     |
+      | sporty convertible for weekend drives    | Convertible/Coupe  |
+      | eco-friendly car with low emissions      | Hybrid or Electric |
+      | budget-friendly car for first-time buyer | Compact/Economy    |
+      | truck for hauling construction materials | Pickup Truck       |
 
   @multilingual
   Scenario: AI search handles multiple languages

@@ -24,3 +24,8 @@ Then('error {string} is displayed', async function (this: CustomWorld, expectedE
   const actualError = await this.loginPage!.getErrorMessage();
   expect(actualError).toContain(expectedError);
 });
+
+Then('error {string} is not displayed', async function (this: CustomWorld, expectedError: string) {
+  const actualError = await this.loginPage!.getErrorMessage();
+  expect(actualError).toContain(expectedError);
+});
