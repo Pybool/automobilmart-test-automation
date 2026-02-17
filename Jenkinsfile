@@ -1,7 +1,8 @@
 pipeline {
   agent {
     docker {
-      image 'node:18-alpine'
+      // Playwright official image with Node + browsers preinstalled
+      image 'mcr.microsoft.com/playwright:v1.43.0-focal'
       args '-v /var/run/docker.sock:/var/run/docker.sock'
     }
   }
@@ -23,7 +24,8 @@ pipeline {
     stage('Install Dependencies') {
       steps {
         sh 'npm ci'
-        sh 'npx playwright install --with-deps'
+        // no need for --with-deps, browsers already installed
+        sh 'npx playwright install'
       }
     }
 
