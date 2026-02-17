@@ -39,7 +39,6 @@
     "perf:monitor:start": "docker-compose -f infrastructure/docker/docker-compose.perf.yml up -d",
     "perf:monitor:stop": "docker-compose -f infrastructure/docker/docker-compose.perf.yml down",
     "perf:data:generate": "python3 tests/performance/scripts/generate-test-data.py",
-
     "test:db:setup": "ts-node scripts/setup-test-db.ts",
     "test:db:seed": "ts-node scripts/seed-db.ts",
     "test:db:teardown": "ts-node scripts/teardown-test-db.ts",
@@ -61,6 +60,7 @@
   "author": "QA Team",
   "license": "PROPRIETARY",
   "dependencies": {
+    "@automobilmart/autombilmart-backend-test-setup": "^1.0.0",
     "@cucumber/cucumber": "^10.0.1",
     "@faker-js/faker": "^8.3.1",
     "@playwright/test": "^1.40.1",
@@ -74,8 +74,6 @@
   },
   "devDependencies": {
     "@faker-js/faker": "^8.3.1",
-    "mongodb-memory-server": "^9.1.5",
-    "mongoose": "^8.0.3",
     "@pact-foundation/pact": "^12.1.1",
     "@types/jest": "^29.5.11",
     "@types/lodash": "^4.14.202",
@@ -88,6 +86,8 @@
     "husky": "^8.0.3",
     "jest": "^29.7.0",
     "lint-staged": "^15.2.0",
+    "mongodb-memory-server": "^9.1.5",
+    "mongoose": "^8.0.3",
     "prettier": "^3.1.0",
     "ts-jest": "^29.1.1",
     "typescript": "^5.3.3"
