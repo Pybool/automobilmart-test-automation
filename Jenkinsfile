@@ -20,7 +20,7 @@ pipeline {
     timeout(time: 60, unit: 'MINUTES')
     disableConcurrentBuilds()
     buildDiscarder(logRotator(numToKeepStr: '10'))
-    ansiColor('xterm')
+    // ansiColor('xterm')
   }
 
   stages {
