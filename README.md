@@ -577,20 +577,13 @@ lsof -ti:3000 | xargs kill
 - Alert on threshold breaches
 - Archive reports for trending
 
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for:
-- Code style guidelines
-- Pull request process
-- Test writing standards
-- Review checklist
 
 ## Support
 
 - **Slack**: #qa-automation
-- **Email**: qa-team@carpurchase.com
-- **Wiki**: https://wiki.carpurchase.com/qa
-- **Jira**: QA project board
+- **Email**: qa-team@automobilmart.com
+- **Website**: https://automobilmart.com/qa
+- **Jira**: Automobilmart QA project board
 
 ## License
 
@@ -600,4 +593,4 @@ Proprietary - Internal Use Only
 
 **Version**: 2.0.0  
 **Last Updated**: 2024-01-10  
-**Maintained by**: QA Engineering Team
+**Maintained by**: Emmanuel Ek0

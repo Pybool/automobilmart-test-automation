@@ -7,6 +7,7 @@ test.describe('Authentication API', () => {
 
   test.beforeEach(() => {
     authClient = new AuthAPI();
+    
   });
 
   test('@smoke @api should register new user successfully', async () => {

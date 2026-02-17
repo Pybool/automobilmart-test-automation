@@ -1,0 +1,49 @@
+[{
+  "name": "Mercedes Benz",
+  "slug": "mercedes-benz",
+  "isActive": true,
+  "__v": 0,
+  "logoUrl": "http://localhost:5000/uploads/Talkstuff/image/2025/11/30/benz-0b4f31d3-1c30-4d9a-a791-0bc2ebb1dfdc.png"
+},
+{
+  "name": "BMW",
+  "slug": "bmw",
+  "logoUrl": "http://localhost:5000/uploads/Talkstuff/image/2025/11/30/bmw-a0fbf692-5455-4741-bf53-2da05eb652bc.png",
+  "isActive": true,
+  "__v": 0
+},
+{
+  "name": "Toyota",
+  "slug": "toyota",
+  "logoUrl": "http://localhost:5000/uploads/Talkstuff/image/2025/11/30/toyota-26480353-698d-4543-8b15-8c3291ca67f6.jpg",
+  "isActive": true,
+  "__v": 0
+},
+{
+  "name": "Ford",
+  "slug": "ford",
+  "logoUrl": "http://localhost:5000/uploads/Talkstuff/image/2025/11/30/ford-8ec1e00b-dce7-4ac8-873b-adbc452a3bc4.jpg",
+  "isActive": false,
+  "__v": 0
+},
+{
+  "name": "Ram",
+  "slug": "ram",
+  "logoUrl": "http://localhost:5000/uploads/Talkstuff/image/2025/11/30/ram-2a927492-6fb0-4dcb-8514-1b5c4d49b5eb.png",
+  "isActive": true,
+  "__v": 0
+},
+{
+  "name": "Honda",
+  "slug": "honda",
+  "logoUrl": "http://localhost:5000/uploads/Talkstuff/image/2025/11/30/honda-4e41c819-af65-4286-b4a3-07296c34832e.png",
+  "isActive": true,
+  "__v": 0
+},
+{
+  "name": "Nord",
+  "slug": "nord",
+  "logoUrl": "http://localhost:5000/uploads/Talkstuff/image/2025/12/31/nord_automobiles_limited_logo-d6b9beac-09a6-43d3-9d25-888a0378825e.png",
+  "isActive": true,
+  "__v": 0
+}]

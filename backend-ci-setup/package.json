@@ -1,0 +1,31 @@
+{
+  "name": "autombilmart-backend-test-setup",
+  "version": "1.0.0",
+  "description": "Complete backend test database setup with MongoDB and deterministic seeding",
+  "scripts": {
+    "build": "tsc",
+    "seed:shard0": "npx db-seeder --shard-index 0 --shard-total 4 --db-uri mongodb://localhost:27017/automobil-mart-test-shard-0",
+    "seed:shard1": "npx db-seeder --shard-index 1 --shard-total 4 --db-uri mongodb://localhost:27017/automobil-mart-test-shard-1",
+    "seed:shard2": "npx db-seeder --shard-index 2 --shard-total 4 --db-uri mongodb://localhost:27017/automobil-mart-test-shard-2",
+    "seed:shard3": "npx db-seeder --shard-index 3 --shard-total 4 --db-uri mongodb://localhost:27017/automobil-mart-test-shard-3"
+  },
+  "bin": {
+    "db-seeder": "dist/index.js"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^8.3.1",
+    "@types/node": "^20.10.6",
+    "dotenv": "^16.3.1",
+    "mongodb-memory-server": "^9.1.5",
+    "mongoose": "^8.0.3",
+    "nodemon": "^3.0.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "sparse-bitfield": "^3.0.3"
+  }
+}

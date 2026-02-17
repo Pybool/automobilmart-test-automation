@@ -1,0 +1,95 @@
+pipeline {
+    agent {
+        docker {
+            image 'node:18-alpine'
+            args '-v /var/run/docker.sock:/var/run/docker.sock'
+        }
+    }
+
+    environment {
+        TEST_ENV = 'ci'
+        TOTAL_SHARDS = 4
+        BASE_DB_URI = 'mongodb://mongodb-test:27017/automobil-mart-test-shard'
+    }
+
+    stages {
+        stage('Setup') {
+            steps {
+                echo "Installing dependencies..."
+                sh 'npm ci'
+                sh 'npx playwright install --with-deps chromium'
+            }
+        }
+
+        stage('Start Test Database') {
+            steps {
+                echo "Starting MongoDB..."
+                sh 'docker-compose -f docker/docker-compose.test.yml up -d'
+                sh 'sleep 15' // give MongoDB time to be healthy
+            }
+        }
+
+        stage('Seed All Shards') {
+            steps {
+                script {
+                    echo "Seeding all shards in parallel..."
+                    def shards = [:]
+                    for (int i = 0; i < env.TOTAL_SHARDS.toInteger(); i++) {
+                        final int shardIndex = i
+                        shards["Shard ${shardIndex}"] = {
+                            sh """
+                                npx db-seeder \
+                                --users 1000 \
+                                --cars 4000 \
+                                --orders 500 \
+                                --shard-index ${shardIndex} \
+                                --shard-total ${env.TOTAL_SHARDS} \
+                                --db-uri ${env.BASE_DB_URI}${shardIndex}
+                            """
+                        }
+                    }
+                    parallel shards
+                }
+            }
+        }
+
+        stage('Run Tests per Shard') {
+            steps {
+                script {
+                    echo "Running Playwright tests for each shard in parallel..."
+                    def testStages = [:]
+                    for (int i = 0; i < env.TOTAL_SHARDS.toInteger(); i++) {
+                        final int shardIndex = i
+                        testStages["Tests Shard ${shardIndex}"] = {
+                            sh """
+                                # Set shard DB URI for the test run
+                                export TEST_MONGODB_URI=${env.BASE_DB_URI}${shardIndex}
+                                # Run Playwright tests with shard index
+                                npm run test:api -- --shard=${shardIndex}/${env.TOTAL_SHARDS}
+                            """
+                        }
+                    }
+                    parallel testStages
+                }
+            }
+        }
+
+        stage('Teardown') {
+            steps {
+                echo "Tearing down test databases..."
+                sh 'docker-compose -f docker/docker-compose.test.yml down -v'
+            }
+        }
+    }
+
+    post {
+        always {
+            echo "Publishing test reports..."
+            publishHTML([
+                reportDir: 'reports',
+                reportFiles: 'index.html',
+                reportName: 'Test Report'
+            ])
+        }
+    }
+}

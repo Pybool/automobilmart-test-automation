@@ -1,0 +1,30 @@
+[{
+  "name": "Coupe",
+  "slug": "coupe",
+  "isActive": false,
+  "__v": 0
+},
+{
+  "name": "Trucks",
+  "slug": "trucks",
+  "isActive": false,
+  "__v": 0
+},
+{
+  "name": "Car",
+  "slug": "car",
+  "isActive": true,
+  "__v": 0
+},
+{
+  "name": "Suv",
+  "slug": "suv",
+  "isActive": true,
+  "__v": 0
+},
+{
+  "name": "Truck",
+  "slug": "truck",
+  "isActive": true,
+  "__v": 0
+}]

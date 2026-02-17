@@ -1,103 +1,129 @@
 pipeline {
-  agent any
-
-  environment {
-    NODE_VERSION = '18'
-    BASE_URL = credentials('staging-url')
-    SLACK_WEBHOOK = credentials('slack-webhook-url')
+  agent {
+    docker {
+      image 'node:18-alpine'
+      args '-v /var/run/docker.sock:/var/run/docker.sock'
+    }
   }
 
-  parameters {
-    choice(name: 'TEST_SUITE', choices: ['smoke', 'regression', 'api', 'all'], description: 'Select test suite')
-    choice(name: 'BROWSER', choices: ['chromium', 'firefox', 'webkit', 'all'], description: 'Select browser')
-    booleanParam(name: 'PARALLEL', defaultValue: true, description: 'Run tests in parallel')
+  environment {
+    TOTAL_SHARDS = 2
+    BASE_DB_NAME = "automobilmart_test_shard_"
+    BASE_URL = "http://backend-test:5000"
   }
 
   stages {
+
     stage('Checkout') {
       steps {
         checkout scm
       }
     }
 
-    stage('Setup') {
+    stage('Install Dependencies') {
       steps {
-        nodejs(nodeJSInstallationName: "Node ${NODE_VERSION}") {
-          sh 'npm ci'
-          sh 'npx playwright install --with-deps'
-        }
+        sh 'npm ci'
+        sh 'npx playwright install --with-deps'
       }
     }
 
-    stage('Lint & Type Check') {
+    stage('Build Backend Image') {
       steps {
-        nodejs(nodeJSInstallationName: "Node ${NODE_VERSION}") {
-          sh 'npm run lint'
-          sh 'npm run type-check'
-        }
+        sh '''
+          docker build -t backend-ci-image \
+          https://github.com/Pybool/automobilmart.git#dev:server
+        '''
       }
     }
 
-    stage('Run Tests') {
+    stage('Start Mongo + Backend Infra') {
       steps {
-        nodejs(nodeJSInstallationName: "Node ${NODE_VERSION}") {
-          script {
-            def testCommand = "npm run test:${params.TEST_SUITE}"
-            if (params.PARALLEL) {
-              testCommand += " -- --parallel"
+        sh 'docker-compose -f docker/docker-compose.test.yml up -d --build'
+        sh 'sleep 20'
+      }
+    }
+
+    stage('Shard Execution') {
+      steps {
+        script {
+          def shards = [:]
+
+          for (int i = 0; i < env.TOTAL_SHARDS.toInteger(); i++) {
+            final int shardIndex = i
+
+            shards["Shard ${shardIndex}"] = {
+
+              withCredentials([
+                string(credentialsId: 'GEMINI_API_KEY', variable: 'GEMINI_API_KEY'),
+                string(credentialsId: 'KIMBLEE_API_KEY', variable: 'KIMBLEE_API_KEY'),
+                string(credentialsId: 'JWT_SECRET', variable: 'JWT_SECRET'),
+                string(credentialsId: 'HUGGING_FACE_TOKEN', variable: 'HUGGING_FACE_TOKEN')
+              ]) {
+
+                def dbName = "automobilmart_test_shard_${shardIndex}"
+                def dbUri = "mongodb://mongodb-test:27017/${dbName}"
+                def backendContainer = "backend-test-${shardIndex}"
+
+                sh """
+                  echo "Cleaning DB ${dbName}"
+                  TEST_MONGODB_URI=${dbUri} node scripts/clean-db.js
+
+                  echo "Starting backend container for shard ${shardIndex}"
+                  docker run -d \
+                    --name ${backendContainer} \
+                    --network host \
+                    -e REDIS_URL=redis://redis-test:6379/${shardIndex} \
+                    -e NODE_ENV=dev \
+                    -e DB_URI=${dbUri} \
+                    -e PORT=500${shardIndex} \
+                    -e CORS_ORIGIN=http://localhost:4200 \
+                    -e GEMINI_API_KEY=${GEMINI_API_KEY} \
+                    -e KIMBLEE_API_KEY=${KIMBLEE_API_KEY} \
+                    -e JWT_SECRET=${JWT_SECRET} \
+                    -e EMBEDDING_TYPE=gemini \
+                    -e HUGGING_FACE_TOKEN=${HUGGING_FACE_TOKEN} \
+                    backend-ci-image
+
+                  sleep 10
+
+                  echo "Seeding DB ${dbName}"
+                  npx db-seeder --cars 500 --db-uri ${dbUri}
+
+                  echo "Running Playwright shard ${shardIndex}"
+                  BASE_URL=http://localhost:500${shardIndex} \
+                  TEST_MONGODB_URI=${dbUri} \
+                  npx playwright test tests/api --shard=${shardIndex + 1}/${env.TOTAL_SHARDS}
+
+                  echo "Stopping backend container"
+                  docker stop ${backendContainer}
+                  docker rm ${backendContainer}
+                """
+              }
             }
-            sh testCommand
           }
+
+          parallel shards
         }
       }
     }
 
-    stage('Generate Reports') {
+    stage('Teardown') {
       steps {
-        nodejs(nodeJSInstallationName: "Node ${NODE_VERSION}") {
-          sh 'npm run report:allure'
-          sh 'npm run report:html'
-        }
-      }
-    }
-
-    stage('Publish Results') {
-      steps {
-        publishHTML([
-          allowMissing: false,
-          alwaysLinkToLastBuild: true,
-          keepAll: true,
-          reportDir: 'allure-report',
-          reportFiles: 'index.html',
-          reportName: 'Allure Report'
-        ])
-
-        junit 'reports/cucumber-junit.xml'
+        sh 'docker-compose -f docker/docker-compose.test.yml down -v'
       }
     }
   }
 
   post {
     always {
-      archiveArtifacts artifacts: 'reports/**, screenshots/**, videos/**', allowEmptyArchive: true
-    }
-
-    success {
-      slackSend(
-        color: 'good',
-        message: "✅ Tests PASSED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-        channel: '#qa-automation',
-        webhookUrl: env.SLACK_WEBHOOK
-      )
-    }
-
-    failure {
-      slackSend(
-        color: 'danger',
-        message: "🚨 Tests FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}\nView report: ${env.BUILD_URL}",
-        channel: '#qa-automation',
-        webhookUrl: env.SLACK_WEBHOOK
-      )
+      publishHTML([
+        allowMissing: true,
+        alwaysLinkToLastBuild: true,
+        keepAll: true,
+        reportDir: 'playwright-report',
+        reportFiles: 'index.html',
+        reportName: 'Playwright Report'
+      ])
     }
   }
 }

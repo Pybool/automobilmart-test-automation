@@ -1,0 +1,2383 @@
+[
+  {
+    "slug": "lexus-model-es-2024-3-5l-v6-268-hp-1hganhektlbpkrn6d",
+    "vin": "1HGANHEKTLBPKRN6D",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Lexus",
+    "modelName": "Model ES",
+    "year": 2024,
+    "price": 89990000000,
+    "mileage": 4500,
+    "transmission": "Automatic",
+    "engine": "3.5L V6 (268 HP)",
+    "color": "Caviar Metallic",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "Lexus crafted the ES to combine luxurious comfort with modern performance, offering a smooth ride, refined cabin materials, and advanced technology that makes every journey feel exceptionally premium.",
+    "features": [
+      "Premium Sound System",
+      "Heated Seats",
+      "Navigation & Infotainment System",
+      "Backup Camera",
+      "Advanced Safety Suite"
+    ],
+    "commonIssues": [
+      "Infotainment touchpad sensitivity issues",
+      "Fuel pump recall (on specific VIN ranges)",
+      "Premature tire wear on factory Bridgestones"
+    ],
+    "specificIssues": [
+      "Small scratch on rear passenger door handle",
+      "Passenger side floor mat missing"
+    ],
+    "history": [
+      {
+        "date": "2024-03-01T00:00:00.000Z",
+        "event": "First Registered Owner"
+      },
+      {
+        "date": "2024-10-15T00:00:00.000Z",
+        "event": "5K Mile Service Completed (Lexus Dealer)"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://di-uploads-pod23.dealerinspire.com/newportlexus/uploads/2024/01/N2024-ES350-2.jpg",
+    "mediaGallery": [
+      {
+        "url": "https://di-uploads-pod23.dealerinspire.com/newportlexus/uploads/2024/01/N2024-ES350-2.jpg"
+      },
+      {
+        "url": "https://di-uploads-pod23.dealerinspire.com/newportlexus/uploads/2024/01/N2024-ES350-2.jpg"
+      },
+      {
+        "url": "https://di-uploads-pod23.dealerinspire.com/newportlexus/uploads/2024/01/N2024-ES350-2.jpg"
+      },
+      {
+        "url": "https://di-uploads-pod23.dealerinspire.com/newportlexus/uploads/2024/01/N2024-ES350-2.jpg"
+      }
+    ],
+    "availableUnits": 11,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "tesla-model-s-plaid-2024-tri-motor-all-wheel-drive-1-020-hp-1hg019b13nnlurpn8",
+    "vin": "1HG019B13NNLURPN8",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Tesla",
+    "modelName": "Model S Plaid",
+    "year": 2024,
+    "price": 89990000000,
+    "mileage": 2100,
+    "transmission": "Automatic",
+    "engine": "Tri-Motor All-Wheel Drive (1,020 HP)",
+    "color": "Midnight Silver Metallic",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "Tesla engineered the Model S Plaid to demonstrate what electric speed truly means, delivering unmatched acceleration, futuristic software capabilities, and a driving experience that pushes innovation forward.",
+    "features": [
+      "Tri-Motor All-Wheel Drive",
+      "Yoke Steering",
+      "22-Speaker Audio",
+      "Full Self-Driving Capability"
+    ],
+    "commonIssues": [
+      "Panel gap inconsistencies",
+      "Yoke steering wheel material peeling",
+      "Half-shaft vibration under hard acceleration",
+      "Phantom braking on Autopilot"
+    ],
+    "specificIssues": [
+      "Minor curb rash on front left wheel",
+      "Rear trunk latch occasionally requires firm close"
+    ],
+    "history": [
+      {
+        "date": "2024-05-10T00:00:00.000Z",
+        "event": "Delivery to Original Owner"
+      },
+      {
+        "date": "2024-09-05T00:00:00.000Z",
+        "event": "Software Update 2024.32.1 Applied"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://d2q97jj8nilsnk.cloudfront.net/images/tesla-model-s-plaid-0-60-fastest-tesla.jpg",
+    "mediaGallery": [
+      {
+        "url": "https://d2q97jj8nilsnk.cloudfront.net/images/tesla-model-s-plaid-0-60-fastest-tesla.jpg"
+      },
+      {
+        "url": "https://d2q97jj8nilsnk.cloudfront.net/images/tesla-model-s-plaid-0-60-fastest-tesla.jpg"
+      },
+      {
+        "url": "https://d2q97jj8nilsnk.cloudfront.net/images/tesla-model-s-plaid-0-60-fastest-tesla.jpg"
+      },
+      {
+        "url": "https://d2q97jj8nilsnk.cloudfront.net/images/tesla-model-s-plaid-0-60-fastest-tesla.jpg"
+      }
+    ],
+    "availableUnits": 16,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "porsche-911-gt3-rs-2024-4-0l-naturally-aspirated-flat-6-518-hp-1hg541fexbakdn6hz",
+    "vin": "1HG541FEXBAKDN6HZ",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Porsche",
+    "modelName": "911 GT3 RS",
+    "year": 2024,
+    "price": 241300000000,
+    "mileage": 850,
+    "transmission": "Automatic",
+    "engine": "4.0L Naturally Aspirated Flat-6 (518 HP)",
+    "color": "Python Green",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "Porsche designed the GT3 RS as a track-ready machine built for enthusiasts who crave precision, featuring advanced aerodynamics, razor-sharp handling, and engineering focused entirely on high-performance driving.",
+    "features": [
+      "Premium Sound System",
+      "Heated Seats",
+      "Navigation & Infotainment System",
+      "Backup Camera",
+      "Advanced Safety Suite"
+    ],
+    "commonIssues": [
+      "Front radiator damage from road debris (open grille design)",
+      "Center-lock wheel hub maintenance requirements",
+      "Rough idle (characteristic of race engine, sometimes mistaken for issue)"
+    ],
+    "specificIssues": [
+      "Protective film (PPF) peeling slightly on lower front splitter",
+      "Brake pads at 60% life due to track usage"
+    ],
+    "history": [
+      {
+        "date": "2024-06-20T00:00:00.000Z",
+        "event": "Delivered from Factory"
+      },
+      {
+        "date": "2024-10-01T00:00:00.000Z",
+        "event": "Track Day Inspection (Official Porsche Center)"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/2025-porsche-911-carrera-gts-112-68af3de20cb28.jpg?crop=0.559xw:0.470xh;0.312xw,0.233xh&resize=1200:*",
+    "mediaGallery": [
+      {
+        "url": "https://hips.hearstapps.com/hmg-prod/images/2025-porsche-911-carrera-gts-112-68af3de20cb28.jpg?crop=0.559xw:0.470xh;0.312xw,0.233xh&resize=1200:*"
+      },
+      {
+        "url": "https://hips.hearstapps.com/hmg-prod/images/2025-porsche-911-carrera-gts-112-68af3de20cb28.jpg?crop=0.559xw:0.470xh;0.312xw,0.233xh&resize=1200:*"
+      },
+      {
+        "url": "https://hips.hearstapps.com/hmg-prod/images/2025-porsche-911-carrera-gts-112-68af3de20cb28.jpg?crop=0.559xw:0.470xh;0.312xw,0.233xh&resize=1200:*"
+      },
+      {
+        "url": "https://hips.hearstapps.com/hmg-prod/images/2025-porsche-911-carrera-gts-112-68af3de20cb28.jpg?crop=0.559xw:0.470xh;0.312xw,0.233xh&resize=1200:*"
+      }
+    ],
+    "availableUnits": 1,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "ford-mustang-dark-horse-2024-5-0l-ti-vct-v8-500-hp-1hgtblr6jnsg7jnbg",
+    "vin": "1HGTBLR6JNSG7JNBG",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Ford",
+    "modelName": "Mustang Dark Horse",
+    "year": 2024,
+    "price": 59270000000,
+    "mileage": 6200,
+    "transmission": "Automatic",
+    "engine": "5.0L Ti-VCT V8 (500 HP)",
+    "color": "Blue Ember Metallic",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "Ford introduced the Dark Horse as a bold evolution of the Mustang lineup, offering race-inspired power, distinctive styling, and a design that blends modern aggression with the iconic American muscle heritage.",
+    "features": [
+      "Premium Sound System",
+      "Heated Seats",
+      "Navigation & Infotainment System",
+      "Backup Camera",
+      "Advanced Safety Suite"
+    ],
+    "commonIssues": [
+      "10-speed transmission harsh shifting when cold",
+      "Sync 4 screen glitches/freezing",
+      "Panel alignment on hood and trunk"
+    ],
+    "specificIssues": [
+      "Stone chips present on front hood edge",
+      "Clutch pedal feels slightly heavier than stock spec"
+    ],
+    "history": [
+      {
+        "date": "2023-12-15T00:00:00.000Z",
+        "event": "First Owner Registration"
+      },
+      {
+        "date": "2024-07-01T00:00:00.000Z",
+        "event": "Oil Change and Tire Rotation"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://www.mustangspecs.com/wp-content/uploads/2019/10/Ford-Mustang_EcoBoost-2015-1600-01-e1595600097670-1024x648.jpg",
+    "mediaGallery": [
+      {
+        "url": "https://www.mustangspecs.com/wp-content/uploads/2019/10/Ford-Mustang_EcoBoost-2015-1600-01-e1595600097670-1024x648.jpg"
+      },
+      {
+        "url": "https://www.mustangspecs.com/wp-content/uploads/2019/10/Ford-Mustang_EcoBoost-2015-1600-01-e1595600097670-1024x648.jpg"
+      },
+      {
+        "url": "https://www.mustangspecs.com/wp-content/uploads/2019/10/Ford-Mustang_EcoBoost-2015-1600-01-e1595600097670-1024x648.jpg"
+      },
+      {
+        "url": "https://www.mustangspecs.com/wp-content/uploads/2019/10/Ford-Mustang_EcoBoost-2015-1600-01-e1595600097670-1024x648.jpg"
+      }
+    ],
+    "availableUnits": 8,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "toyota-gr-supra-2024-3-0l-inline-6-turbo-382-hp-1hg7xyz6t3nkj2tt2",
+    "vin": "1HG7XYZ6T3NKJ2TT2",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Toyota",
+    "modelName": "GR Supra",
+    "year": 2024,
+    "price": 55400000000,
+    "mileage": 8500,
+    "transmission": "Automatic",
+    "engine": "3.0L Inline-6 Turbo (382 HP)",
+    "color": "Absolute Zero White",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "Toyota revived the GR Supra with a focus on driver engagement, blending balanced handling, refined engineering, and a timeless sports-car feel that delivers an exhilarating experience on both road and track.",
+    "features": [
+      "Premium Sound System",
+      "Heated Seats",
+      "Navigation & Infotainment System",
+      "Backup Camera",
+      "Advanced Safety Suite"
+    ],
+    "commonIssues": [
+      "Severe wind buffeting with windows down",
+      "Oil consumption (B58 engine characteristic)",
+      "Blind spot visibility issues"
+    ],
+    "specificIssues": [
+      "Aftermarket wind deflectors not installed (buffeting present)",
+      "Driver seat leather showing minor crease marks"
+    ],
+    "history": [
+      {
+        "date": "2023-01-15T00:00:00.000Z",
+        "event": "First Registered Owner"
+      },
+      {
+        "date": "2024-03-22T00:00:00.000Z",
+        "event": "10K Mile Service Completed (Dealer)"
+      },
+      {
+        "date": "2024-08-01T00:00:00.000Z",
+        "event": "Major Inspection & Detailing"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://www.gtplanet.net/wp-content/uploads/2019/07/2020_Toyota_Track_Event-14.jpg",
+    "mediaGallery": [
+      {
+        "url": "https://www.gtplanet.net/wp-content/uploads/2019/07/2020_Toyota_Track_Event-14.jpg"
+      },
+      {
+        "url": "https://www.gtplanet.net/wp-content/uploads/2019/07/2020_Toyota_Track_Event-14.jpg"
+      },
+      {
+        "url": "https://www.gtplanet.net/wp-content/uploads/2019/07/2020_Toyota_Track_Event-14.jpg"
+      },
+      {
+        "url": "https://www.gtplanet.net/wp-content/uploads/2019/07/2020_Toyota_Track_Event-14.jpg"
+      }
+    ],
+    "availableUnits": 7,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "rivian-r1s-2024-quad-motor-all-wheel-drive-835-hp-1hg0ll59f0hzf5l9s",
+    "vin": "1HG0LL59F0HZF5L9S",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Rivian",
+    "modelName": "R1S",
+    "year": 2024,
+    "price": 74900000000,
+    "mileage": 12000,
+    "transmission": "Automatic",
+    "engine": "Quad-Motor All-Wheel Drive (835 HP)",
+    "color": "Launch Green",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "Rivian created the R1S to redefine electric adventure, providing rugged capability, cutting-edge technology, and a spacious cabin that adapts effortlessly to families, explorers, and long-distance travelers.",
+    "features": [
+      "Quad-Motor AWD",
+      "Air Suspension",
+      "Camping Mode",
+      "Adventure Gear Tunnel"
+    ],
+    "commonIssues": [
+      "Front suspension creaks/rattles",
+      "Vampire battery drain when parked",
+      "Wind noise from A-pillar at highway speeds"
+    ],
+    "specificIssues": [
+      "Rear liftgate alignment slightly off-center",
+      "Camp speaker latch is sticky"
+    ],
+    "history": [
+      {
+        "date": "2023-09-01T00:00:00.000Z",
+        "event": "Original Delivery"
+      },
+      {
+        "date": "2024-04-10T00:00:00.000Z",
+        "event": "Recall Service performed (Software update)"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/2024-rivian-r1s-101-656f7a8c2e297.jpeg",
+    "mediaGallery": [
+      {
+        "url": "https://hips.hearstapps.com/hmg-prod/images/2024-rivian-r1s-101-656f7a8c2e297.jpeg"
+      },
+      {
+        "url": "https://hips.hearstapps.com/hmg-prod/images/2024-rivian-r1s-101-656f7a8c2e297.jpeg"
+      },
+      {
+        "url": "https://hips.hearstapps.com/hmg-prod/images/2024-rivian-r1s-101-656f7a8c2e297.jpeg"
+      },
+      {
+        "url": "https://hips.hearstapps.com/hmg-prod/images/2024-rivian-r1s-101-656f7a8c2e297.jpeg"
+      }
+    ],
+    "availableUnits": 8,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "bmw-m3-competition-2024-3-0l-twin-turbo-inline-6-503-hp-1hg7jvwdjgz25cd2f",
+    "vin": "1HG7JVWDJGZ25CD2F",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "BMW",
+    "modelName": "M3 Competition",
+    "year": 2024,
+    "price": 76000000000,
+    "mileage": 3800,
+    "transmission": "Automatic",
+    "engine": "3.0L Twin-Turbo Inline-6 (503 HP)",
+    "color": "Isle of Man Green Metallic",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "BMW crafted the M3 Competition for enthusiasts seeking intensity, combining sharp performance, a sophisticated interior, and engineering that merges everyday practicality with pure motorsport-inspired excitement.",
+    "features": [
+      "Premium Sound System",
+      "Heated Seats",
+      "Navigation & Infotainment System",
+      "Backup Camera",
+      "Advanced Safety Suite"
+    ],
+    "commonIssues": [
+      "Brake squeal (Carbon Ceramics specially)",
+      "Cooling system prone to stone damage",
+      "Harmon Kardon amplifier failure"
+    ],
+    "specificIssues": [
+      "Minor rock chip in front windshield (repaired)",
+      "Brakes squeak significantly when cold"
+    ],
+    "history": [
+      {
+        "date": "2024-02-05T00:00:00.000Z",
+        "event": "First Owner Registration"
+      },
+      {
+        "date": "2024-08-20T00:00:00.000Z",
+        "event": "Vehicle Break-in Service Completed (BMW M Dealer)"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://media.drive.com.au/obj/tx_q:50,rs:auto:1920:1080:1/caradvice/private/24dcaeaa033eb3e8f9c693aeae44672d",
+    "mediaGallery": [
+      {
+        "url": "https://media.drive.com.au/obj/tx_q:50,rs:auto:1920:1080:1/caradvice/private/24dcaeaa033eb3e8f9c693aeae44672d"
+      },
+      {
+        "url": "https://media.drive.com.au/obj/tx_q:50,rs:auto:1920:1080:1/caradvice/private/24dcaeaa033eb3e8f9c693aeae44672d"
+      },
+      {
+        "url": "https://media.drive.com.au/obj/tx_q:50,rs:auto:1920:1080:1/caradvice/private/24dcaeaa033eb3e8f9c693aeae44672d"
+      },
+      {
+        "url": "https://media.drive.com.au/obj/tx_q:50,rs:auto:1920:1080:1/caradvice/private/24dcaeaa033eb3e8f9c693aeae44672d"
+      }
+    ],
+    "availableUnits": 7,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "porsche-cayman-gt4-2023-4-0l-naturally-aspirated-flat-6-414-hp-1hgtfcggv4h6jz56r",
+    "vin": "1HGTFCGGV4H6JZ56R",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Porsche",
+    "modelName": "Cayman GT4",
+    "year": 2023,
+    "price": 106500000000,
+    "mileage": 9900,
+    "transmission": "Automatic",
+    "engine": "4.0L Naturally Aspirated Flat-6 (414 HP)",
+    "color": "Black",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "Porsche engineered the Cayman GT4 for the purist, delivering a mid-engine balance, precision handling, and a track-focused character that captures the essence of true sports-car performance in every corner.",
+    "features": [
+      "Mid-Engine Layout",
+      "Carbon Ceramic Brakes",
+      "Fixed Rear Wing",
+      "Lightweight Bucket Seats"
+    ],
+    "commonIssues": [
+      "Strut tower failure from severe pothole impacts",
+      "Manual transmission 2nd gear grind (rare)",
+      "Soft paint prone to chipping"
+    ],
+    "specificIssues": [
+      "Alcantara on steering wheel showing signs of matting",
+      "Scrape on underside of front splitter"
+    ],
+    "history": [
+      {
+        "date": "2023-05-01T00:00:00.000Z",
+        "event": "Original Owner Acquisition"
+      },
+      {
+        "date": "2024-01-15T00:00:00.000Z",
+        "event": "Major Service and Fluid Change"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://moshammer.com/wp-content/uploads/2022/06/Moshammer_porsche_718_cayman_2.jpg.webp",
+    "mediaGallery": [
+      {
+        "url": "https://moshammer.com/wp-content/uploads/2022/06/Moshammer_porsche_718_cayman_2.jpg.webp"
+      },
+      {
+        "url": "https://moshammer.com/wp-content/uploads/2022/06/Moshammer_porsche_718_cayman_2.jpg.webp"
+      },
+      {
+        "url": "https://moshammer.com/wp-content/uploads/2022/06/Moshammer_porsche_718_cayman_2.jpg.webp"
+      },
+      {
+        "url": "https://moshammer.com/wp-content/uploads/2022/06/Moshammer_porsche_718_cayman_2.jpg.webp"
+      }
+    ],
+    "availableUnits": 18,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "bmw-i8-2020-1-5l-turbo-i3-plug-in-hybrid-1hggbymuen9jb9wzd",
+    "vin": "1HGGBYMUEN9JB9WZD",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "BMW",
+    "modelName": "i8",
+    "year": 2020,
+    "price": 147500000000,
+    "mileage": 18000,
+    "transmission": "Automatic",
+    "engine": "1.5L Turbo I3 Plug-in Hybrid",
+    "color": "Protonic Blue",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "BMW built the i8 as a futuristic hybrid sports car, offering a unique blend of electric efficiency, striking design, and lightweight engineering that showcases the company’s vision for sustainable performance.",
+    "features": [
+      "Plug-in Hybrid System",
+      "Dihedral Doors",
+      "Carbon Fiber Chassis",
+      "Full Leather Interior"
+    ],
+    "commonIssues": [
+      "AC Compressor noise/failure",
+      "Fuel pressure sensor faults",
+      "Door strut weakness (doors difficult to lift)"
+    ],
+    "specificIssues": [
+      "Driver side door strut weak in cold weather",
+      "AC compressor noisy upon startup"
+    ],
+    "history": [
+      {
+        "date": "2020-08-01T00:00:00.000Z",
+        "event": "Original Sale Date"
+      },
+      {
+        "date": "2023-06-10T00:00:00.000Z",
+        "event": "High Voltage Battery Check (BMW Dealer)"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://i0.wp.com/terjebjornstad.com/no/wp-content/uploads/2024/01/bmw-i8-nonstop-1920x1280-1.jpg?ssl=1",
+    "mediaGallery": [
+      {
+        "url": "https://i0.wp.com/terjebjornstad.com/no/wp-content/uploads/2024/01/bmw-i8-nonstop-1920x1280-1.jpg?ssl=1"
+      },
+      {
+        "url": "https://i0.wp.com/terjebjornstad.com/no/wp-content/uploads/2024/01/bmw-i8-nonstop-1920x1280-1.jpg?ssl=1"
+      },
+      {
+        "url": "https://i0.wp.com/terjebjornstad.com/no/wp-content/uploads/2024/01/bmw-i8-nonstop-1920x1280-1.jpg?ssl=1"
+      },
+      {
+        "url": "https://i0.wp.com/terjebjornstad.com/no/wp-content/uploads/2024/01/bmw-i8-nonstop-1920x1280-1.jpg?ssl=1"
+      }
+    ],
+    "availableUnits": 3,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "cadillac-escalade-esv-2025-6-2l-v8-420-hp-1hghny63h1zhx7v1l",
+    "vin": "1HGHNY63H1ZHX7V1L",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Cadillac Escalade",
+    "modelName": "ESV",
+    "year": 2025,
+    "price": 407500000000,
+    "mileage": 500,
+    "transmission": "Automatic",
+    "engine": "6.2L V8 (420 HP)",
+    "color": "Crystal White Tricoat",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "Cadillac elevated the Escalade ESV with a commanding presence, expansive interior space, advanced luxury features, and refined engineering that provides a smooth, confident ride for drivers and passengers alike.",
+    "features": [
+      "Super Cruise",
+      "38-inch OLED Display",
+      "AKG Studio Reference Audio",
+      "Third-Row Seating"
+    ],
+    "commonIssues": [
+      "Lifter failure on high mileage V8s (not yet applicable)",
+      "OLED screen glitches requiring reboot",
+      "Air suspension compressor failure"
+    ],
+    "specificIssues": [
+      "Infotainment screen requires occasional reboot",
+      "Rear captain chair armrest stiff to adjust"
+    ],
+    "history": [
+      {
+        "date": "2025-01-05T00:00:00.000Z",
+        "event": "New Vehicle Delivery"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://di-uploads-pod38.dealerinspire.com/rickhendrickcadillacnorfolk/uploads/2024/11/mlp-img-ext-2025-escalade-esv.jpg",
+    "mediaGallery": [
+      {
+        "url": "https://di-uploads-pod38.dealerinspire.com/rickhendrickcadillacnorfolk/uploads/2024/11/mlp-img-ext-2025-escalade-esv.jpg"
+      },
+      {
+        "url": "https://di-uploads-pod38.dealerinspire.com/rickhendrickcadillacnorfolk/uploads/2024/11/mlp-img-ext-2025-escalade-esv.jpg"
+      },
+      {
+        "url": "https://di-uploads-pod38.dealerinspire.com/rickhendrickcadillacnorfolk/uploads/2024/11/mlp-img-ext-2025-escalade-esv.jpg"
+      },
+      {
+        "url": "https://di-uploads-pod38.dealerinspire.com/rickhendrickcadillacnorfolk/uploads/2024/11/mlp-img-ext-2025-escalade-esv.jpg"
+      }
+    ],
+    "availableUnits": 17,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "mercedes-amg-gle-63-4matic-coupe-2020-4-0l-v8-biturbo-w-eq-boost-603-hp-1hg66kbyxhrbsj0v4",
+    "vin": "1HG66KBYXHRBSJ0V4",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Mercedes-AMG GLE",
+    "modelName": "63 4MATIC+ Coupe",
+    "year": 2020,
+    "price": 40500000000,
+    "mileage": 35000,
+    "transmission": "Automatic",
+    "engine": "4.0L V8 Biturbo w/ EQ Boost (603 HP)",
+    "color": "Obsidian Black Metallic",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "AMG crafted the GLE 63 Coupe to deliver thrilling power in an elegant form, blending muscular styling, refined comfort, and performance engineering that turns every drive into an impressive and dynamic experience.",
+    "features": [
+      "Premium Sound System",
+      "Heated Seats",
+      "Navigation & Infotainment System",
+      "Backup Camera",
+      "Advanced Safety Suite"
+    ],
+    "commonIssues": [
+      "48V battery system malfunction",
+      "Jerky transmission downshifts",
+      "Rapid tire wear (due to camber/weight)"
+    ],
+    "specificIssues": [
+      "Rear tires approaching replacement indicators",
+      "Slight vibration at highway speeds (needs balancing)"
+    ],
+    "history": [
+      {
+        "date": "2020-11-20T00:00:00.000Z",
+        "event": "Original Sale Date"
+      },
+      {
+        "date": "2023-01-25T00:00:00.000Z",
+        "event": "30K Mile Service Completed (Mercedes Dealer)"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://s1.cdn.autoevolution.com/images/models/Mercedes-AMG_GLE-63-4MATIC--Coupe-2021_main.jpg",
+    "mediaGallery": [
+      {
+        "url": "https://s1.cdn.autoevolution.com/images/models/Mercedes-AMG_GLE-63-4MATIC--Coupe-2021_main.jpg"
+      },
+      {
+        "url": "https://s1.cdn.autoevolution.com/images/models/Mercedes-AMG_GLE-63-4MATIC--Coupe-2021_main.jpg"
+      },
+      {
+        "url": "https://s1.cdn.autoevolution.com/images/models/Mercedes-AMG_GLE-63-4MATIC--Coupe-2021_main.jpg"
+      },
+      {
+        "url": "https://s1.cdn.autoevolution.com/images/models/Mercedes-AMG_GLE-63-4MATIC--Coupe-2021_main.jpg"
+      }
+    ],
+    "availableUnits": 3,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "honda-accord-sedan-sport-2018-1-5l-turbo-i4-192-hp-1hge1jaucw29tjrd9",
+    "vin": "1HGE1JAUCW29TJRD9",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Honda",
+    "modelName": "Accord Sedan Sport",
+    "year": 2018,
+    "price": 12400000000,
+    "mileage": 65000,
+    "transmission": "Automatic",
+    "engine": "1.5L Turbo I4 (192 HP)",
+    "color": "Platinum White Pearl",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "Take on every adventure with our Accident Free 2018 Honda Accord Sport Sedan shown proudly in Platinum White Pearl! Fueled by a TurboCharged 1.5 Liter 4 Cylinder that offers 192hp while paired CVT for amazing passing power!",
+    "features": [
+      "Apple CarPlay/Android Auto",
+      "Collision Mitigation Braking System (CMBS)",
+      "Lane Keeping Assist System (LKAS)",
+      "Road Departure Mitigation System",
+      "Adaptive Cruise Control with Low-Speed Follow",
+      "Forward Collision Warning",
+      "Multi-Angle Rearview Camera",
+      "19-inch Sport Alloy Wheels",
+      "LED Headlights with Auto-On/Off",
+      "Dual Chrome Exhaust Finishers",
+      "Sport-Tuned Suspension",
+      "Remote Engine Start",
+      "Smart Entry with Push-Button Start",
+      "Dual-Zone Automatic Climate Control",
+      "Sport Fabric Seats",
+      "Power Driver Seat",
+      "Leather-Wrapped Steering Wheel",
+      "Steering Wheel Mounted Audio & Cruise Controls",
+      "7-Inch Digital Driver Display",
+      "8-Inch Touchscreen Infotainment System",
+      "Bluetooth Hands-Free Calling & Audio Streaming",
+      "USB Audio Interface",
+      "Automatic Brake Hold",
+      "Electric Parking Brake",
+      "Eco Assist System",
+      "ABS with Electronic Brake Distribution",
+      "Vehicle Stability Assist with Traction Control",
+      "Advanced Front, Side & Curtain Airbags"
+    ],
+    "commonIssues": [
+      "AC Condenser failure (extended warranty issued)",
+      "Oil dilution in 1.5T turbo engines during short trips in cold climates",
+      "Infotainment system occasional freezing or slow response",
+      "Brake rotor warping under aggressive driving",
+      "Premature wear of front brake pads on Sport trims",
+      "Wind noise from side mirrors at highway speeds",
+      "Auto start-stop system hesitation or rough restarts",
+      "Battery drain complaints due to idle electronics",
+      "Suspension bushings wear causing minor front-end noise",
+      "HUD rattle on rough roads"
+    ],
+    "specificIssues": [
+      "AC blows warm occasionally (suspected condenser leak)",
+      "Small dent on passenger side door",
+      "Minor curb rash on rear right alloy wheel",
+      "Driver seat bolster shows light wear from regular use",
+      "Occasional creaking noise from dashboard over speed bumps",
+      "Rear brake pads nearing replacement threshold",
+      "Windshield has a tiny stone chip (not spreading)",
+      "Key fob battery recently replaced due to weak signal"
+    ],
+    "history": [
+      {
+        "date": "2018-07-01T00:00:00.000Z",
+        "event": "Original Owner Purchase"
+      },
+      {
+        "date": "2024-04-15T00:00:00.000Z",
+        "event": "New Tires & Brake Pads Installed"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://images.dealersync.com/2511/Photos/466001/20191225090401445_hukbbxydlb5xg8akuvt3wrjilee3m9bv.jpg?_=988fe65715a6ba5cf9b86c7e302cd52ee1483f18",
+    "mediaGallery": [
+      {
+        "url": "https://images.dealersync.com/2511/Photos/466001/20191225090401445_hukbbxydlb5xg8akuvt3wrjilee3m9bv.jpg?_=988fe65715a6ba5cf9b86c7e302cd52ee1483f18"
+      },
+      {
+        "url": "https://images.dealersync.com/2511/Photos/466001/20191225090401445_hukbbxydlb5xg8akuvt3wrjilee3m9bv.jpg?_=988fe65715a6ba5cf9b86c7e302cd52ee1483f18"
+      },
+      {
+        "url": "https://images.dealersync.com/2511/Photos/466001/20191225090401445_hukbbxydlb5xg8akuvt3wrjilee3m9bv.jpg?_=988fe65715a6ba5cf9b86c7e302cd52ee1483f18"
+      },
+      {
+        "url": "https://images.dealersync.com/2511/Photos/466001/20191225090401445_hukbbxydlb5xg8akuvt3wrjilee3m9bv.jpg?_=988fe65715a6ba5cf9b86c7e302cd52ee1483f18"
+      }
+    ],
+    "availableUnits": 18,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "range-rover-d350-autobiography-2025-3-0-i6-diesel-350hp-700nm-1hghh94luhazt9zx8",
+    "vin": "1HGHH94LUHAZT9ZX8",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Range Rover",
+    "modelName": "D350 Autobiography",
+    "year": 2025,
+    "price": 109400000000,
+    "mileage": 4000,
+    "transmission": "Automatic",
+    "engine": "3.0 I6 Diesel 350hp/700nm",
+    "color": "Platinum White Pearl",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "The Range Rover has been the SUV of choice for celebrities and wealthy elites for decades, but even though it pampers its passengers like a luxury car it still offers off-road capability. All models come with all-wheel drive, an adjustable air suspension, and plenty of ground clearance.",
+    "features": [
+      "Meridian Signature Sound",
+      "Executive Class Rear Seating",
+      "All-Wheel Steering",
+      "24-way heated and cooled seats",
+      "Adaptive Cruise Control with Steering Assist",
+      "Active Noise Cancellation Cabin Technology",
+      "Heated Windscreen and Washer Jets",
+      "Illuminated Treadplates with Autobiography Script",
+      "Massage Seats (Front and Rear)",
+      "Tri-Zone Climate Control with Air Purification Plus",
+      "Soft-Close Doors",
+      "Head-Up Display",
+      "Digital Rear-View Mirror",
+      "Matrix LED Headlights with Signature DRLs"
+    ],
+    "commonIssues": [
+      "Pivi Pro infotainment lag/freeze",
+      "Air suspension faults or height sensor errors",
+      "Electrical gremlins (door handles not deploying)",
+      "Occasional panoramic roof creaking noises",
+      "Slow response from adaptive cruise module",
+      "Intermittent wireless CarPlay disconnects",
+      "Mild vibration from rear driveshaft at highway speeds"
+    ],
+    "specificIssues": [
+      "Rear seat entertainment remote missing",
+      "Intermittent error message regarding ride height (sensor needs calibration)",
+      "Driver-side soft-close door occasionally fails to latch",
+      "Minor rattle from right rear door trim at low speeds",
+      "Front 360 camera image flickers intermittently",
+      "Passenger-side mirror auto-fold operation is sluggish"
+    ],
+    "history": [
+      {
+        "date": "2024-09-01T00:00:00.000Z",
+        "event": "Original Owner Purchase"
+      },
+      {
+        "date": "2024-12-15T00:00:00.000Z",
+        "event": "Software Update at Dealer"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Appraisal Report (2024)",
+        "type": "report"
+      },
+      {
+        "name": "Restoration Photo Album",
+        "type": "image"
+      },
+      {
+        "name": "Clear Title (Historical)",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://i.ytimg.com/vi/ZBCb1mn-Do8/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBC8Xx17Tm80vPG2-UnwH5Sm4I6cA",
+    "mediaGallery": [
+      {
+        "url": "https://i.ytimg.com/vi/ZBCb1mn-Do8/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBC8Xx17Tm80vPG2-UnwH5Sm4I6cA"
+      },
+      {
+        "url": "https://i.ytimg.com/vi/ZBCb1mn-Do8/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBC8Xx17Tm80vPG2-UnwH5Sm4I6cA"
+      },
+      {
+        "url": "https://i.ytimg.com/vi/ZBCb1mn-Do8/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBC8Xx17Tm80vPG2-UnwH5Sm4I6cA"
+      },
+      {
+        "url": "https://i.ytimg.com/vi/ZBCb1mn-Do8/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBC8Xx17Tm80vPG2-UnwH5Sm4I6cA"
+      }
+    ],
+    "availableUnits": 14,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "mercedes-benz-gle-63-s-4matic-amg-2026-4-0l-v8-bi-turbo-eq-boost-603hp-850nm-1hghpgs5vvjg8m2h9",
+    "vin": "1HGHPGS5VVJG8M2H9",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Mercedes Benz",
+    "modelName": "GLE 63 S 4MATIC+ (AMG)",
+    "year": 2026,
+    "price": 200400000000,
+    "mileage": 4000,
+    "transmission": "Automatic",
+    "engine": "4.0L V8 Bi-Turbo + EQ Boost (603hp / 850Nm)",
+    "color": "Platinum White Pearl",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "\n    The 2026 Mercedes-Benz GLE 63 S AMG 4MATIC+ is a high-performance luxury SUV that blends brute power with \n    premium comfort and state-of-the-art technology. Powered by AMG’s handcrafted 4.0-liter Bi-Turbo V8 paired \n    with an EQ-Boost mild hybrid system, it produces explosive acceleration and a thunderous exhaust note while \n    remaining refined enough for everyday driving. AMG Performance 4MATIC+ provides fully variable torque \n    distribution, and the active roll stabilization system (AMG ACTIVE RIDE CONTROL) ensures exceptional cornering \n    stability for a vehicle of its size. Inside, the GLE 63 AMG offers a premium cabin with Nappa leather, carbon \n    fiber trim options, a massive dual 12.3-inch MBUX display setup, augmented reality navigation, and advanced \n    driver-assistance features. This SUV dominates with presence, combining performance, luxury, technology, and \n    practicality in a single package.\n  ",
+    "features": [
+      "Handcrafted AMG 4.0L V8 Bi-Turbo Engine (One Man, One Engine)",
+      "AMG Performance 4MATIC+ Fully Variable AWD",
+      "AMG SPEEDSHIFT TCT 9G Transmission",
+      "AMG ACTIVE RIDE CONTROL (Active Roll Stabilization)",
+      "AMG Sport Exhaust System with Variable Flaps",
+      "AMG High-Performance Composite Brakes",
+      "AMG DYNAMIC SELECT Drive Modes (Slippery, Comfort, Sport, Sport+, Race)",
+      "AMG Performance Steering Wheel in Nappa Leather / Dinamica",
+      "AMG Track Pace (Performance Telemetry)",
+      "AMG Ride Control+ Air Suspension with Adaptive Dampers",
+      "AMG Exterior Night Package (Gloss Black Trim)",
+      "Panoramic Sliding Sunroof",
+      "MBUX Hyperscreen-style Dual Displays (12.3\"+12.3\")",
+      "MBUX Augmented Reality Navigation",
+      "Burmester 3D Surround Sound System",
+      "Active Multicontour Front Seats with Massage",
+      "Heated and Ventilated Front Seats",
+      "AMG Performance Seats (optional)",
+      "64-Color Ambient Lighting",
+      "Wireless Apple CarPlay & Android Auto",
+      "Heads-Up Display",
+      "360° Surround View + Active Parking Assist",
+      "4-Zone Climate Control",
+      "Adaptive Highbeam Assist PLUS",
+      "KEYLESS-GO & Hands-Free Power Tailgate"
+    ],
+    "commonIssues": [
+      "AMG air suspension compressor noise over time",
+      "Occasional lag in MBUX when using Apple CarPlay",
+      "High-performance brakes develop squeal under light braking",
+      "Carbon buildup risk due to turbocharged V8 design",
+      "Oil consumption slightly higher than non-AMG GLE models",
+      "AMG Active Ride Control calibration errors after heavy driving",
+      "Front differential vibration under aggressive acceleration (rare)",
+      "MBUX sensor misalignment causing intermittent camera issues",
+      "Turbo wastegate rattle at low RPM (common in AMG V8s)",
+      "24V mild hybrid system warning due to auxiliary battery sensitivity"
+    ],
+    "specificIssues": [
+      "Slight squeak from AMG composite brakes when cold",
+      "Occasional soft lag from MBUX when switching profiles",
+      "Passenger-side bolster sensor showing intermittent “unfastened” alert",
+      "Rear left tire pressure sensor is slightly slow to update",
+      "Panoramic roof makes a faint clicking noise when opening fully",
+      "Left rear door ambient light flickers at low brightness levels",
+      "Front camera takes 2–3 seconds to initialize after startup"
+    ],
+    "history": [
+      {
+        "date": "2024-09-01T00:00:00.000Z",
+        "event": "Original Owner Purchase"
+      },
+      {
+        "date": "2024-10-20T00:00:00.000Z",
+        "event": "Initial 1,000 km Break-in Inspection & Fluid Check"
+      },
+      {
+        "date": "2024-11-28T00:00:00.000Z",
+        "event": "First Scheduled Service (Engine Oil, Filters, System Diagnostics)"
+      },
+      {
+        "date": "2024-12-15T00:00:00.000Z",
+        "event": "Dealer Software Update & AMG Diagnostic Check"
+      },
+      {
+        "date": "2025-02-10T00:00:00.000Z",
+        "event": "Tire Rotation & Wheel Alignment"
+      },
+      {
+        "date": "2025-03-22T00:00:00.000Z",
+        "event": "Brake System Inspection & Performance Pad Calibration"
+      },
+      {
+        "date": "2025-05-05T00:00:00.000Z",
+        "event": "AMG Active Ride Control Suspension Inspection"
+      },
+      {
+        "date": "2025-06-18T00:00:00.000Z",
+        "event": "Battery Health Test & Electrical System Check"
+      },
+      {
+        "date": "2025-08-01T00:00:00.000Z",
+        "event": "Annual Comprehensive Service & Multipoint Safety Inspection"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Appraisal Report (2024)",
+        "type": "report"
+      },
+      {
+        "name": "Restoration Photo Album",
+        "type": "image"
+      },
+      {
+        "name": "Clear Title (Historical)",
+        "type": "pdf"
+      },
+      {
+        "name": "Manufacturer Warranty Certificate",
+        "type": "pdf"
+      },
+      {
+        "name": "Service & Maintenance Logbook",
+        "type": "report"
+      },
+      {
+        "name": "Customs & Import Duty Clearance",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "/assets/images/gle-amg.webp",
+    "mediaGallery": [
+      {
+        "url": "/assets/images/gle-amg.webp"
+      },
+      {
+        "url": "/assets/images/gle-amg.webp"
+      },
+      {
+        "url": "/assets/images/gle-amg.webp"
+      },
+      {
+        "url": "/assets/images/gle-amg.webp"
+      }
+    ],
+    "availableUnits": 4,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "ford-mustang-1967-5-0l-302-v8-rebuilt-1hgvr14an1uhuepg1",
+    "vin": "1HGVR14AN1UHUEPG1",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Ford",
+    "modelName": "Mustang",
+    "year": 1967,
+    "price": 75000000000,
+    "mileage": 48000,
+    "transmission": "4-Speed Manual",
+    "engine": "5.0L 302 V8 (Rebuilt)",
+    "color": "Candy Apple Red",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "Classic 1967 Ford Mustang, meticulously restored, offering iconic American muscle styling and thrilling vintage performance.",
+    "features": [
+      "Full Frame-Off Restoration",
+      "Power Steering",
+      "Front Disc Brakes",
+      "Pony Interior Package"
+    ],
+    "commonIssues": [
+      "Cowl vent rusting (leaks water onto floor)",
+      "Shock tower cracking",
+      "Instrument cluster voltage regulator failure"
+    ],
+    "specificIssues": [
+      "Passenger door lock cylinder is sticky",
+      "Minor oil misting around valve covers"
+    ],
+    "history": [
+      {
+        "date": "2024-01-01T00:00:00.000Z",
+        "event": "Original Sale Date"
+      },
+      {
+        "date": "2022-11-10T00:00:00.000Z",
+        "event": "Full Restoration Completed"
+      },
+      {
+        "date": "2024-03-01T00:00:00.000Z",
+        "event": "Shown at Classic Car Show"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Appraisal Report (2024)",
+        "type": "report"
+      },
+      {
+        "name": "Restoration Photo Album",
+        "type": "image"
+      },
+      {
+        "name": "Clear Title (Historical)",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2019/06/1200/675/4985cd23-charg2.jpg?ve=1&tl=10",
+    "mediaGallery": [
+      {
+        "url": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2019/06/1200/675/4985cd23-charg2.jpg?ve=1&tl=10"
+      },
+      {
+        "url": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2019/06/1200/675/4985cd23-charg2.jpg?ve=1&tl=10"
+      },
+      {
+        "url": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2019/06/1200/675/4985cd23-charg2.jpg?ve=1&tl=10"
+      },
+      {
+        "url": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2019/06/1200/675/4985cd23-charg2.jpg?ve=1&tl=10"
+      }
+    ],
+    "availableUnits": 12,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "chevrolet-camaro-ss-1969-6-5l-396-v8-big-block-1hghcet5ypgk0cr0b",
+    "vin": "1HGHCET5YPGK0CR0B",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Chevrolet",
+    "modelName": "Camaro SS",
+    "year": 1969,
+    "price": 82000000000,
+    "mileage": 65000,
+    "transmission": "4-Speed Manual",
+    "engine": "6.5L 396 V8 Big Block",
+    "color": "Dover White w/ Black Stripes",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "The 1969 Chevrolet Camaro SS, a beautifully restored muscle car with aggressive lines, strong performance, and timeless vintage appeal.",
+    "features": [
+      "SS Rally Sport Package",
+      "Hurst Shifter",
+      "Modern Audio System (Hidden)"
+    ],
+    "commonIssues": [
+      "Rust around rear window and trunk floor",
+      "Vacuum headlight cover failure (RS models)",
+      "Subframe bushing deterioration"
+    ],
+    "specificIssues": [
+      "Hide-away headlights are slow to open",
+      "Slight exhaust rattle at idle"
+    ],
+    "history": [
+      {
+        "date": "2024-01-01T00:00:00.000Z",
+        "event": "Original Production"
+      },
+      {
+        "date": "2021-05-15T00:00:00.000Z",
+        "event": "Engine Rebuild and Paint Refresh"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Appraisal Report (2024)",
+        "type": "report"
+      },
+      {
+        "name": "Engine Dyno Sheet",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://external-preview.redd.it/8wNPzXgXKdAhXhgn6D8pUtg4q00_ZIupGHOwxc0slUA.jpg?width=640&crop=smart&auto=webp&s=546826c241792b17a89f76424305f151c8322b3b",
+    "mediaGallery": [
+      {
+        "url": "https://external-preview.redd.it/8wNPzXgXKdAhXhgn6D8pUtg4q00_ZIupGHOwxc0slUA.jpg?width=640&crop=smart&auto=webp&s=546826c241792b17a89f76424305f151c8322b3b"
+      },
+      {
+        "url": "https://external-preview.redd.it/8wNPzXgXKdAhXhgn6D8pUtg4q00_ZIupGHOwxc0slUA.jpg?width=640&crop=smart&auto=webp&s=546826c241792b17a89f76424305f151c8322b3b"
+      },
+      {
+        "url": "https://external-preview.redd.it/8wNPzXgXKdAhXhgn6D8pUtg4q00_ZIupGHOwxc0slUA.jpg?width=640&crop=smart&auto=webp&s=546826c241792b17a89f76424305f151c8322b3b"
+      },
+      {
+        "url": "https://external-preview.redd.it/8wNPzXgXKdAhXhgn6D8pUtg4q00_ZIupGHOwxc0slUA.jpg?width=640&crop=smart&auto=webp&s=546826c241792b17a89f76424305f151c8322b3b"
+      }
+    ],
+    "availableUnits": 3,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "volkswagen-beetle-1963-1200cc-flat-4-air-cooled-1hghu8448px4bgu3d",
+    "vin": "1HGHU8448PX4BGU3D",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Volkswagen",
+    "modelName": "Beetle",
+    "year": 1963,
+    "price": 25000000000,
+    "mileage": 85000,
+    "transmission": "4-Speed Manual",
+    "engine": "1200cc Flat-4 (Air-cooled)",
+    "color": "Seafoam Green",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "1963 Volkswagen Beetle, fully restored, combining charming classic design with a smooth driving experience perfect for collectors.",
+    "features": [
+      "Ragtop Sunroof",
+      "Restored Original Interior",
+      "Original Chrome Trim"
+    ],
+    "commonIssues": [
+      "Heater channel rust",
+      "Number 3 cylinder overheating (valve damage)",
+      "6-volt electrical system dimness"
+    ],
+    "specificIssues": [
+      "Driver side heater control lever stuck",
+      "Small oil drip from pushrod tubes (typical)"
+    ],
+    "history": [
+      {
+        "date": "2024-01-01T00:00:00.000Z",
+        "event": "Imported to USA"
+      },
+      {
+        "date": "2019-12-01T00:00:00.000Z",
+        "event": "Restoration Completed by VW Specialist"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://www.thelastdetail.com/galleria_images/1504/1504_main_l.jpg",
+    "mediaGallery": [
+      {
+        "url": "https://www.thelastdetail.com/galleria_images/1504/1504_main_l.jpg"
+      },
+      {
+        "url": "https://www.thelastdetail.com/galleria_images/1504/1504_main_l.jpg"
+      },
+      {
+        "url": "https://www.thelastdetail.com/galleria_images/1504/1504_main_l.jpg"
+      },
+      {
+        "url": "https://www.thelastdetail.com/galleria_images/1504/1504_main_l.jpg"
+      }
+    ],
+    "availableUnits": 10,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "porsche-911-classic-1974-2-7l-air-cooled-flat-6-1hgve1rhd7dy88ebl",
+    "vin": "1HGVE1RHD7DY88EBL",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Porsche",
+    "modelName": "911 Classic",
+    "year": 1974,
+    "price": 98000000000,
+    "mileage": 55000,
+    "transmission": "5-Speed Manual",
+    "engine": "2.7L Air-cooled Flat-6",
+    "color": "Grand Prix White",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "Porsche 911 Classic 1974, restored to perfection, featuring iconic curves, vintage racing pedigree, and pure classic driving pleasure.",
+    "features": [
+      "Fuchs Wheels",
+      "Period-Correct Radio",
+      "Leather Sport Seats"
+    ],
+    "commonIssues": [
+      "Head studs pulling (magnesium case 2.7L issue)",
+      "Chain tensioner failure",
+      "Rust in battery box area"
+    ],
+    "specificIssues": [
+      "Second gear synchro feels worn when cold",
+      "Minor weeping from oil return tubes"
+    ],
+    "history": [
+      {
+        "date": "1974-11-01T00:00:00.000Z",
+        "event": "First Owner in Europe"
+      },
+      {
+        "date": "2020-09-15T00:00:00.000Z",
+        "event": "Engine Top-End Rebuild"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://placehold.co/600x400/0060ad/ffffff?text=Porsche+911 Classic",
+    "mediaGallery": [
+      {
+        "url": "https://cars.bonhams.com/_next/image.jpg?url=https%3A%2F%2Fimg1.bonhams.com%2Fimage%3Fsrc%3DImages%2Flive%2F2025-06%2F03%2F25703916-1-20.jpg%26top%3D0.145000000000%26left%3D0.110000000000%26right%3D0.870000000000%26w=2400%26q=75"
+      },
+      {
+        "url": "https://cars.bonhams.com/_next/image.jpg?url=https%3A%2F%2Fimg1.bonhams.com%2Fimage%3Fsrc%3DImages%2Flive%2F2025-06%2F03%2F25703916-1-20.jpg%26top%3D0.145000000000%26left%3D0.110000000000%26right%3D0.870000000000%26w=2400%26q=75"
+      },
+      {
+        "url": "https://cars.bonhams.com/_next/image.jpg?url=https%3A%2F%2Fimg1.bonhams.com%2Fimage%3Fsrc%3DImages%2Flive%2F2025-06%2F03%2F25703916-1-20.jpg%26top%3D0.145000000000%26left%3D0.110000000000%26right%3D0.870000000000%26w=2400%26q=75"
+      },
+      {
+        "url": "https://cars.bonhams.com/_next/image.jpg?url=https%3A%2F%2Fimg1.bonhams.com%2Fimage%3Fsrc%3DImages%2Flive%2F2025-06%2F03%2F25703916-1-20.jpg%26top%3D0.145000000000%26left%3D0.110000000000%26right%3D0.870000000000%26w=2400%26q=75"
+      }
+    ],
+    "availableUnits": 8,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "jaguar-e-type-series-1-1965-4-2l-inline-6-1hg08cdjzgvtp5gll",
+    "vin": "1HG08CDJZGVTP5GLL",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Jaguar",
+    "modelName": "E-Type Series 1",
+    "year": 1965,
+    "price": 120000000000,
+    "mileage": 40000,
+    "transmission": "4-Speed Manual",
+    "engine": "4.2L Inline-6",
+    "color": "Opalescent Dark Blue",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "Jaguar E-Type Series 1, a timeless classic, exquisitely maintained, offering elegance, performance, and one of the most beautiful vintage designs ever.",
+    "features": [
+      "Covered Headlights",
+      "Flat Floor Chassis",
+      "Triple SU Carburetors"
+    ],
+    "commonIssues": [
+      "Overheating in heavy traffic",
+      "Inboard rear brakes difficult to service",
+      "Rust in floor pans and sills"
+    ],
+    "specificIssues": [
+      "Speedometer needle bounces slightly",
+      "Runs warm in idle (auxiliary fan recommended)"
+    ],
+    "history": [
+      {
+        "date": "2024-01-01T00:00:00.000Z",
+        "event": "Original Owner Acquisition"
+      },
+      {
+        "date": "2023-04-20T00:00:00.000Z",
+        "event": "Full Mechanical Service and Tune-up"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://richmonds.com.au/wp-content/uploads/2018/01/Jaguar-Etype-Blue-flat-floor-1.jpg",
+    "mediaGallery": [
+      {
+        "url": "https://richmonds.com.au/wp-content/uploads/2018/01/Jaguar-Etype-Blue-flat-floor-1.jpg"
+      },
+      {
+        "url": "https://richmonds.com.au/wp-content/uploads/2018/01/Jaguar-Etype-Blue-flat-floor-1.jpg"
+      },
+      {
+        "url": "https://richmonds.com.au/wp-content/uploads/2018/01/Jaguar-Etype-Blue-flat-floor-1.jpg"
+      },
+      {
+        "url": "https://richmonds.com.au/wp-content/uploads/2018/01/Jaguar-Etype-Blue-flat-floor-1.jpg"
+      }
+    ],
+    "availableUnits": 20,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "mercedes-benz-w114-1968-2-5l-inline-6-1hgn2a9sxybsjd1p6",
+    "vin": "1HGN2A9SXYBSJD1P6",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Mercedes Benz",
+    "modelName": "W114",
+    "year": 1968,
+    "price": 10000000000,
+    "mileage": 125000,
+    "transmission": "4-Speed Automatic",
+    "engine": "2.5L Inline-6",
+    "color": "Beige",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "Launched in 1968, the 6 cylindered Mercedes Benz W114 and its W115 four cylinder sister are possibly the archetypal classic Benz. Staid, solid, and supremely sensible.",
+    "features": [
+      "Power Windows",
+      "Original Becker Radio",
+      "Hydraulic Suspension (Checked)"
+    ],
+    "commonIssues": [
+      "Rust in jack points and rockers",
+      "Solex carburetor warping/tuning issues",
+      "Heater control valve leaks"
+    ],
+    "specificIssues": [
+      "Carburetors currently running slightly rich",
+      "Dashboard crack near speaker grille"
+    ],
+    "history": [
+      {
+        "date": "2024-01-01T00:00:00.000Z",
+        "event": "Original Sale Date (Germany)"
+      },
+      {
+        "date": "2015-02-10T00:00:00.000Z",
+        "event": "Imported to US, Odometer Verified"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://images.squarespace-cdn.com/content/v1/56e8421ac2ea5108b73fe126/1468328670831-NMOFRJ728YNAK84K6TQ0/ke17ZwdGBToddI8pDm48kPoswlzjSVMM-SxOp7CV59BZw-zPPgdn4jUwVcJE1ZvWSLvQ37g5_J3c1iDbmcIgrBFo1Rvjzurzh5MeYuGNmosp2ryTI0HqTOaaUohrI8PIR8yYbk1h_VPjxEI4cJ49PvofpCNaLW0fwKv9KUsWOisKMshLAGzx4R3EDFOm1kBS/MB+W114+3.jpg",
+    "mediaGallery": [
+      {
+        "url": "https://images.squarespace-cdn.com/content/v1/56e8421ac2ea5108b73fe126/1468328670831-NMOFRJ728YNAK84K6TQ0/ke17ZwdGBToddI8pDm48kPoswlzjSVMM-SxOp7CV59BZw-zPPgdn4jUwVcJE1ZvWSLvQ37g5_J3c1iDbmcIgrBFo1Rvjzurzh5MeYuGNmosp2ryTI0HqTOaaUohrI8PIR8yYbk1h_VPjxEI4cJ49PvofpCNaLW0fwKv9KUsWOisKMshLAGzx4R3EDFOm1kBS/MB+W114+3.jpg"
+      },
+      {
+        "url": "https://images.squarespace-cdn.com/content/v1/56e8421ac2ea5108b73fe126/1468328670831-NMOFRJ728YNAK84K6TQ0/ke17ZwdGBToddI8pDm48kPoswlzjSVMM-SxOp7CV59BZw-zPPgdn4jUwVcJE1ZvWSLvQ37g5_J3c1iDbmcIgrBFo1Rvjzurzh5MeYuGNmosp2ryTI0HqTOaaUohrI8PIR8yYbk1h_VPjxEI4cJ49PvofpCNaLW0fwKv9KUsWOisKMshLAGzx4R3EDFOm1kBS/MB+W114+3.jpg"
+      },
+      {
+        "url": "https://images.squarespace-cdn.com/content/v1/56e8421ac2ea5108b73fe126/1468328670831-NMOFRJ728YNAK84K6TQ0/ke17ZwdGBToddI8pDm48kPoswlzjSVMM-SxOp7CV59BZw-zPPgdn4jUwVcJE1ZvWSLvQ37g5_J3c1iDbmcIgrBFo1Rvjzurzh5MeYuGNmosp2ryTI0HqTOaaUohrI8PIR8yYbk1h_VPjxEI4cJ49PvofpCNaLW0fwKv9KUsWOisKMshLAGzx4R3EDFOm1kBS/MB+W114+3.jpg"
+      },
+      {
+        "url": "https://images.squarespace-cdn.com/content/v1/56e8421ac2ea5108b73fe126/1468328670831-NMOFRJ728YNAK84K6TQ0/ke17ZwdGBToddI8pDm48kPoswlzjSVMM-SxOp7CV59BZw-zPPgdn4jUwVcJE1ZvWSLvQ37g5_J3c1iDbmcIgrBFo1Rvjzurzh5MeYuGNmosp2ryTI0HqTOaaUohrI8PIR8yYbk1h_VPjxEI4cJ49PvofpCNaLW0fwKv9KUsWOisKMshLAGzx4R3EDFOm1kBS/MB+W114+3.jpg"
+      }
+    ],
+    "availableUnits": 1,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "chevrolet-bel-air-1957-4-6l-283-v8-small-block-1hgnxur91l3c89fcy",
+    "vin": "1HGNXUR91L3C89FCY",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Chevrolet",
+    "modelName": "Bel Air",
+    "year": 1957,
+    "price": 60000000000,
+    "mileage": 72000,
+    "transmission": "2-Speed Powerglide Automatic",
+    "engine": "4.6L 283 V8 Small Block",
+    "color": "Tropical Turquoise / White",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "1957 Chevrolet Bel Air, a stunning vintage American car, known for its iconic tail fins and classic styling that turns heads wherever it goes.",
+    "features": [
+      "Iconic Tail Fins",
+      "Continental Kit",
+      "Power Steering"
+    ],
+    "commonIssues": [
+      "Rust in tail pan and spare tire well",
+      "Vacuum wiper motor failure",
+      "Oil leaks from rear main seal"
+    ],
+    "specificIssues": [
+      "Vacuum wipers are slow to operate",
+      "Chrome on rear bumper showing minor pitting"
+    ],
+    "history": [
+      {
+        "date": "2024-01-01T00:00:00.000Z",
+        "event": "First Registered Owner"
+      },
+      {
+        "date": "2022-07-20T00:00:00.000Z",
+        "event": "New Carburetor and Fuel System Refresh"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://placehold.co/600x400/0060ad/ffffff?text=Chevrolet+Bel Air",
+    "mediaGallery": [
+      {
+        "url": "https://classiccars.com/photos/chevrolet/belair_1957.jpg"
+      },
+      {
+        "url": "https://classiccars.com/photos/chevrolet/belair_1957.jpg"
+      },
+      {
+        "url": "https://classiccars.com/photos/chevrolet/belair_1957.jpg"
+      },
+      {
+        "url": "https://classiccars.com/photos/chevrolet/belair_1957.jpg"
+      }
+    ],
+    "availableUnits": 9,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "ford-thunderbird-1961-6-4l-390-v8-1hguabx5jwg36ppsw",
+    "vin": "1HGUABX5JWG36PPSW",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Ford",
+    "modelName": "Thunderbird",
+    "year": 1961,
+    "price": 55000000000,
+    "mileage": 80000,
+    "transmission": "3-Speed Cruise-O-Matic Automatic",
+    "engine": "6.4L 390 V8",
+    "color": "Raven Black",
+    "sellerPhone": "+234-812-714-8012",
+    "location": "Abuja, FCT",
+    "description": "1961 Ford Thunderbird, elegantly restored, combining stylish lines, comfort, and a true vintage driving experience for collectors and enthusiasts.",
+    "features": [
+      "Swing-Away Steering Wheel",
+      "Bullet Bird Styling",
+      "Power Seats"
+    ],
+    "commonIssues": [
+      "Swing-away steering column looseness",
+      "Sequential tail light mechanism failure",
+      "Power window switch contacts corroding"
+    ],
+    "specificIssues": [
+      "Driver power window switch intermittent",
+      "Steering column has slight play when locked"
+    ],
+    "history": [
+      {
+        "date": "2024-01-01T00:00:00.000Z",
+        "event": "Original Sale Date"
+      },
+      {
+        "date": "2023-11-10T00:00:00.000Z",
+        "event": "Detailed and Prepped for Auction"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Vehicle History Report (CARFAX)",
+        "type": "report"
+      },
+      {
+        "name": "Original Window Sticker",
+        "type": "pdf"
+      }
+    ],
+    "imageUrl": "https://placehold.co/600x400/0060ad/ffffff?text=Ford+Thunderbird",
+    "mediaGallery": [
+      {
+        "url": "https://classiccars.com/photos/ford/thunderbird_1961.jpg"
+      },
+      {
+        "url": "https://classiccars.com/photos/ford/thunderbird_1961.jpg"
+      },
+      {
+        "url": "https://classiccars.com/photos/ford/thunderbird_1961.jpg"
+      },
+      {
+        "url": "https://classiccars.com/photos/ford/thunderbird_1961.jpg"
+      }
+    ],
+    "availableUnits": 4,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": []
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "honda-accord-sedan-sport-2018-1-5l-turbo-i4-192-hp-whdwj8hb0mf012345",
+    "vin": "WHDWJ8HB0MF012345",
+    "category": "692d498a57094f89dcf414ba",
+    "brand": "692cb4bd96de73eaefd8aa39",
+    "make": "Honda",
+    "modelName": "Accord Sedan Sport",
+    "year": 2018,
+    "price": 12500000000,
+    "mileage": 1300,
+    "transmission": "Automatic",
+    "engine": "1.5L Turbo I4 (192 HP)",
+    "color": "Platinum White Pearl",
+    "sellerPhone": "08100000000",
+    "location": "Abuja, FCT",
+    "description": "Take on every adventure with confidence in our accident-free 2018 Honda Accord Sport Sedan, shown proudly in the stunning Platinum White Pearl finish that perfectly highlights its sleek, athletic design. Under the hood, this dynamic sedan is powered by a turbocharged 1.5-liter 4-cylinder engine producing 192 horsepower, seamlessly paired with a smooth, responsive CVT transmission that delivers strong acceleration, effortless highway cruising, and excellent fuel efficiency all in one refined package.\n\nThe Sport trim adds an aggressive edge with bold exterior accents, stylish alloy wheels, and a driver-focused stance that turns heads wherever you go. Inside, the cabin is crafted for comfort and control, offering premium materials, supportive sport seats, and advanced technology designed to keep you connected and confident on every drive. Honda’s legendary reliability, combined with modern safety features and impressive economy, makes this Accord an ideal choice for both daily commuting and long-distance travel.",
+    "features": [
+      "Apple CarPlay/Android Auto",
+      "Collision Mitigation Braking System (CMBS)",
+      "Lane Keeping Assist System (LKAS)",
+      "Road Departure Mitigation System",
+      "Adaptive Cruise Control with Low-Speed Follow",
+      "Forward Collision Warning",
+      "Multi-Angle Rearview Camera",
+      "19-inch Sport Alloy Wheels",
+      "LED Headlights with Auto-On/Off",
+      "Dual Chrome Exhaust Finishers",
+      "Sport-Tuned Suspension",
+      "Remote Engine Start",
+      "Smart Entry with Push-Button Start",
+      "Dual-Zone Automatic Climate Control",
+      "Sport Fabric Seats",
+      "Power Driver Seat",
+      "Leather-Wrapped Steering Wheel",
+      "Steering Wheel Mounted Audio & Cruise Controls",
+      "7-Inch Digital Driver Display",
+      "8-Inch Touchscreen Infotainment System",
+      "Bluetooth Hands-Free Calling & Audio Streaming",
+      "USB Audio Interface",
+      "Automatic Brake Hold",
+      "Electric Parking Brake",
+      "Eco Assist System",
+      "ABS with Electronic Brake Distribution",
+      "Vehicle Stability Assist with Traction Control",
+      "Advanced Front",
+      "Side & Curtain Airbags"
+    ],
+    "commonIssues": [
+      "AC Condenser failure (extended warranty issued)",
+      "Oil dilution in 1.5T turbo engines during short trips in cold climates",
+      "Infotainment system occasional freezing or slow response",
+      "Brake rotor warping under aggressive driving",
+      "Premature wear of front brake pads on Sport trims",
+      "Wind noise from side mirrors at highway speeds",
+      "Auto start-stop system hesitation or rough restarts",
+      "Battery drain complaints due to idle electronics",
+      "Suspension bushings wear causing minor front-end noise",
+      "HUD rattle on rough roads"
+    ],
+    "specificIssues": [
+      "AC blows warm occasionally (suspected condenser leak)",
+      "Small dent on passenger side door",
+      "Minor curb rash on rear right alloy wheel",
+      "Driver seat bolster shows light wear from regular use",
+      "Occasional creaking noise from dashboard over speed bumps",
+      "Rear brake pads nearing replacement threshold",
+      "Windshield has a tiny stone chip (not spreading)",
+      "Key fob battery recently replaced due to weak signal"
+    ],
+    "history": [
+      {
+        "date": "2024-01-28T00:00:00.000Z",
+        "event": "Original Owner Purchase"
+      },
+      {
+        "date": "2024-03-05T00:00:00.000Z",
+        "event": "Initial 1,000 km Break-in Inspection & Fluid Check"
+      },
+      {
+        "date": "2024-03-15T00:00:00.000Z",
+        "event": "First Scheduled Service (Engine Oil, Filters, System Diagnostics)"
+      },
+      {
+        "date": "2024-09-19T00:00:00.000Z",
+        "event": "Dealer Software Update & AMG Diagnostic Check"
+      },
+      {
+        "date": "2024-11-30T00:00:00.000Z",
+        "event": "AMG Active Ride Control Suspension Inspection"
+      },
+      {
+        "date": "2025-06-24T00:00:00.000Z",
+        "event": "Battery Health Test & Electrical System Check"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Appraisal Report (2024)",
+        "type": "report"
+      },
+      {
+        "name": "Restoration Photo Album",
+        "type": "report"
+      },
+      {
+        "name": "Clear Title (Historical)",
+        "type": "report"
+      },
+      {
+        "name": "Manufacturer Warranty Certificate",
+        "type": "pdf"
+      },
+      {
+        "name": "Service & Maintenance Logbook",
+        "type": "report"
+      },
+      {
+        "name": "Customs & Import Duty Clearance",
+        "type": "pdf"
+      }
+    ],
+    "images": [],
+    "mediaGallery": [
+      {
+        "url": "http://localhost:5000/uploads/Talkstuff/image/2025/12/02/honda-accord-sedan-2018-19baac22-c64f-479e-8fcc-2fe36e43bdb5.jpg",
+        "annotation": "Exterior (Front View)"
+      },
+      {
+        "url": "http://localhost:5000/uploads/Talkstuff/image/2025/12/02/honda-2018-sedan-back-dad1d087-ad12-473c-aa15-ab87a2507270.png",
+        "annotation": "Exterior (Back View)"
+      },
+      {
+        "url": "http://localhost:5000/uploads/Talkstuff/image/2025/12/02/2018-accord-gallery-int-touring-front-wide-view-interior-1400-1x-2-cf8c989b-0563-43c4-95ab-2dd133f3ff27.png",
+        "annotation": "Interior (Dashboard)"
+      }
+    ],
+    "availableUnits": 7,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": [
+        18,
+        24,
+        30
+      ],
+      "downPaymentPercent": 35
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0,
+    "imageUrl": "http://localhost:5000/uploads/Talkstuff/image/2025/12/01/honda-accord-sedan-2018-d20ab4e9-20b9-4772-9a0b-b6d21c2348a0.jpg",
+    "isAHotDeal": false,
+    "isNewArrival": false,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "mercedes-benz-gle-63-s-4matic-amg-2025-4-0l-v8-biturbo-w-eq-boost-603-hp-wddwj8hb0mf012345",
+    "vin": "WDDWJ8HB0MF012345",
+    "category": "692d497e57094f89dcf414b6",
+    "brand": "692caf912de66d9e978aa26d",
+    "make": "Mercedes Benz",
+    "modelName": "GLE 63 S 4MATIC+ (AMG)",
+    "year": 2025,
+    "price": 95800000000,
+    "mileage": 1569,
+    "transmission": "Automatic",
+    "engine": "4.0L V8 Biturbo w/ EQ Boost (603 HP)",
+    "color": "Obsidian White Metallic",
+    "sellerPhone": "08100000000",
+    "location": "Abuja, FCT",
+    "description": "The 2025 Mercedes-Benz GLE 63 S AMG 4MATIC+ is a high-performance luxury SUV that blends brute power with \npremium comfort and state-of-the-art technology. Powered by AMG’s handcrafted 4.0-liter Bi-Turbo V8 paired \nwith an EQ-Boost mild hybrid system, it produces explosive acceleration and a thunderous exhaust note while \nremaining refined enough for everyday driving. AMG Performance 4MATIC+ provides fully variable torque \ndistribution, and the active roll stabilization system (AMG ACTIVE RIDE CONTROL) ensures exceptional cornering \nstability for a vehicle of its size. Inside, the GLE 63 AMG offers a premium cabin with Nappa leather, carbon \nfiber trim options, a massive dual 12.3-inch MBUX display setup, augmented reality navigation, and advanced \ndriver-assistance features. This SUV dominates with presence, combining performance, luxury, technology, and \npracticality in a single package.",
+    "features": [
+      "Handcrafted AMG 4.0L V8 Bi-Turbo Engine (One Man",
+      "One Engine)",
+      "AMG Performance 4MATIC+ Fully Variable AWD",
+      "AMG SPEEDSHIFT TCT 9G Transmission",
+      "AMG ACTIVE RIDE CONTROL (Active Roll Stabilization)",
+      "AMG Sport Exhaust System with Variable Flaps",
+      "AMG High-Performance Composite Brakes",
+      "AMG DYNAMIC SELECT Drive Modes (Slippery",
+      "Comfort",
+      "Sport",
+      "Sport+",
+      "Race)",
+      "AMG Performance Steering Wheel in Nappa Leather / Dinamica",
+      "AMG Track Pace (Performance Telemetry)",
+      "AMG Ride Control+ Air Suspension with Adaptive Dampers",
+      "AMG Exterior Night Package (Gloss Black Trim)",
+      "Panoramic Sliding Sunroof",
+      "MBUX Hyperscreen-style Dual Displays (12.3\"+12.3\")",
+      "MBUX Augmented Reality Navigation",
+      "Burmester 3D Surround Sound System",
+      "Active Multicontour Front Seats with Massage",
+      "Heated and Ventilated Front Seats",
+      "AMG Performance Seats (optional)",
+      "64-Color Ambient Lighting",
+      "Wireless Apple CarPlay & Android Auto",
+      "Heads-Up Display",
+      "360° Surround View + Active Parking Assist",
+      "4-Zone Climate Control",
+      "Adaptive Highbeam Assist PLUS",
+      "KEYLESS-GO & Hands-Free Power Tailgate"
+    ],
+    "commonIssues": [
+      "AMG air suspension compressor noise over time",
+      "Occasional lag in MBUX when using Apple CarPlay",
+      "High-performance brakes develop squeal under light braking",
+      "Carbon buildup risk due to turbocharged V8 design",
+      "Oil consumption slightly higher than non-AMG GLE models",
+      "AMG Active Ride Control calibration errors after heavy driving",
+      "Front differential vibration under aggressive acceleration (rare)",
+      "MBUX sensor misalignment causing intermittent camera issues",
+      "Turbo wastegate rattle at low RPM (common in AMG V8s)",
+      "24V mild hybrid system warning due to auxiliary battery sensitivity"
+    ],
+    "specificIssues": [
+      "Slight squeak from AMG composite brakes when cold",
+      "Occasional soft lag from MBUX when switching profiles",
+      "Passenger-side bolster sensor showing intermittent “unfastened” alert",
+      "Rear left tire pressure sensor is slightly slow to update",
+      "Panoramic roof makes a faint clicking noise when opening fully",
+      "Left rear door ambient light flickers at low brightness levels",
+      "Front camera takes 2–3 seconds to initialize after startup"
+    ],
+    "history": [
+      {
+        "date": "2024-01-28T00:00:00.000Z",
+        "event": "Original Owner Purchase"
+      },
+      {
+        "date": "2024-03-05T00:00:00.000Z",
+        "event": "Initial 1,000 km Break-in Inspection & Fluid Check"
+      },
+      {
+        "date": "2024-03-15T00:00:00.000Z",
+        "event": "First Scheduled Service (Engine Oil, Filters, System Diagnostics)"
+      },
+      {
+        "date": "2024-09-19T00:00:00.000Z",
+        "event": "Dealer Software Update & AMG Diagnostic Check"
+      },
+      {
+        "date": "2024-11-30T00:00:00.000Z",
+        "event": "AMG Active Ride Control Suspension Inspection"
+      },
+      {
+        "date": "2025-06-24T00:00:00.000Z",
+        "event": "Battery Health Test & Electrical System Check"
+      }
+    ],
+    "documents": [
+      {
+        "name": "Appraisal Report (2024)",
+        "type": "report"
+      },
+      {
+        "name": "Restoration Photo Album",
+        "type": "report"
+      },
+      {
+        "name": "Clear Title (Historical)",
+        "type": "report"
+      },
+      {
+        "name": "Manufacturer Warranty Certificate",
+        "type": "pdf"
+      },
+      {
+        "name": "Service & Maintenance Logbook",
+        "type": "report"
+      },
+      {
+        "name": "Customs & Import Duty Clearance",
+        "type": "pdf"
+      }
+    ],
+    "images": [],
+    "mediaGallery": [
+      {
+        "url": "http://localhost:5000/uploads/Talkstuff/image/2025/12/01/2024-mercedes-amg-gle53-532-6481df3ac2ac9-ac39bda3-3ef7-4381-ab5c-40a1679e1f96.png",
+        "annotation": "Interior (Front & Dashboard)"
+      },
+      {
+        "url": "http://localhost:5000/uploads/Talkstuff/image/2025/12/01/amg-coupe-63-interior-back-43aacbf9-c306-49b9-9da2-cfe172713b13.png",
+        "annotation": "Interior (Back Seats)"
+      },
+      {
+        "url": "http://localhost:5000/uploads/Talkstuff/image/2025/12/01/amg-coupe-panoramic-view-06fb9688-74b6-4da5-9adf-cfaa22133438.jpg",
+        "annotation": "Panoramic View"
+      },
+      {
+        "url": "http://localhost:5000/uploads/Talkstuff/image/2025/12/01/coupe-back-view-60508947-8fc3-4581-b440-d26026916143.jpg",
+        "annotation": "Exterior (Back Right-Angle)"
+      },
+      {
+        "url": "http://localhost:5000/uploads/Talkstuff/image/2025/12/01/mercedes-amg-gle-63-coupe-820-35995e4e-a00c-4b4d-b2de-6a24a0bd2d86.jpg",
+        "annotation": "Panoramic View (Back Left-Angle)"
+      }
+    ],
+    "availableUnits": 9,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": [
+        18,
+        24,
+        30
+      ],
+      "downPaymentPercent": 40
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 4,
+    "imageUrl": "http://localhost:5000/uploads/Talkstuff/image/2025/12/01/gle-amg-6bd98e06-2ec3-44e8-bebd-f404a82d1f52.webp",
+    "isAHotDeal": true,
+    "isNewArrival": true,
+    "onHomePageCarousel": false
+  },
+  {
+    "slug": "nord-automobile-a5-luxury-2021-whdwj8hb0mf012346-174-hp-petrol-engine",
+    "vin": "WHDWJ8HB0MF012346",
+    "category": "692d499057094f89dcf414bc",
+    "brand": "6954f5559953e1bcaf0227de",
+    "make": "Nord Automobile",
+    "modelName": "A5 Luxury",
+    "year": 2021,
+    "price": 12000000000,
+    "mileage": 560,
+    "transmission": "Automatic",
+    "engine": "174 hp petrol engine",
+    "color": "Sky Blue",
+    "sellerPhone": "08127148012",
+    "location": "Lagos",
+    "description": "The Nord A5 Luxury is the flagship SUV from Nord Automobiles, crafted to combine rugged capability with refined comfort. Designed and assembled in Nigeria, the A5 Luxury redefines what an SUV means for modern African drivers — a vehicle equally at home navigating city streets, conquering challenging rural terrain, or carrying the family in comfort and style.\n\nFrom the moment you sit behind the wheel, the Nord A5 Luxury delivers a confident presence, thanks to its bold design, elevated ride height, and commanding road stance. It blends thoughtful engineering with premium features typically expected in much more expensive vehicles, offering great value without compromising quality.",
+    "features": [],
+    "commonIssues": [],
+    "specificIssues": [],
+    "history": [
+      {
+        "date": "2024-12-30T00:00:00.000Z",
+        "event": "Initial Purchase"
+      },
+      {
+        "date": "2025-06-11T00:00:00.000Z",
+        "event": "Wheel Alignment"
+      }
+    ],
+    "documents": [],
+    "imageUrl": "http://localhost:5000/uploads/Talkstuff/image/2025/12/31/Blue-A5-6-a6172726-cc57-4298-88e4-cf8adcbd5c19.jpg",
+    "mediaGallery": [
+      {
+        "url": "http://localhost:5000/uploads/Talkstuff/image/2025/12/31/Blue-A5-6-20682c61-d4e0-43a9-92ac-60932c6704b6.jpg",
+        "annotation": "Front View"
+      },
+      {
+        "url": "http://localhost:5000/uploads/Talkstuff/image/2025/12/31/A5-new_gallery-6-7-0c67d686-8980-49ee-a3c6-a1c81c7f05cb.jpg",
+        "annotation": "Rear View"
+      },
+      {
+        "url": "http://localhost:5000/uploads/Talkstuff/image/2025/12/31/img_20210202_125605-86316f99-9ce9-4d18-be97-79b075716c54.webp",
+        "annotation": "Interior View"
+      }
+    ],
+    "onHomePageCarousel": false,
+    "isNewArrival": false,
+    "isAHotDeal": false,
+    "availableUnits": 1,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": [
+        12,
+        6,
+        24,
+        36
+      ],
+      "downPaymentPercent": 20
+    },
+    "isApproved": false,
+    "isActive": true,
+    "metaData": {
+      "vinDecoded": {
+        "valid": true,
+        "wmi": "WHD",
+        "country": "UNKNOWN",
+        "manufacturer": "UNKNOWN",
+        "modelYear": 2021
+      },
+      "recallInfo": {
+        "hasRecall": false,
+        "count": 0
+      }
+    },
+    "__v": 0
+  },
+  {
+    "slug": "bmw-x6-x6-g06-generation-2024-undefined-3-0l-turbocharged-inline-6-b58",
+    "category": "692d499057094f89dcf414bc",
+    "brand": "692cb26a96de73eaefd8aa25",
+    "make": "BMW X6",
+    "modelName": "X6 (G06 generation)",
+    "year": 2024,
+    "price": 400000000,
+    "transmission": "Automatic",
+    "engine": "3.0L turbocharged inline-6 (B58)",
+    "sellerPhone": "08127148012",
+    "location": "Lagos",
+    "description": "The **BMW X6** is a bold, luxury **coupe-style SUV** that blends the commanding presence of an SUV with the sleek, sloping roofline of a sports coupe. Designed to stand out, it prioritizes performance, technology, and premium comfort over traditional boxy utility, making it one of BMW’s most distinctive vehicles.\n\nBuilt on BMW’s advanced CLAR platform, the X6 delivers a **sport-oriented driving experience** thanks to its powerful turbocharged engines, rear-biased all-wheel-drive system (xDrive), and finely tuned suspension. Despite its size, it feels agile and confident on the road, offering sharp steering and strong acceleration that reflect BMW’s performance heritage.\n\nInside, the X6 focuses heavily on **luxury and technology**. The cabin features high-quality materials, modern digital displays, ambient lighting, and a driver-centric layout. Advanced infotainment, connectivity, and safety systems come standard or as options, ensuring the vehicle feels both upscale and future-ready.\n\nOverall, the BMW X6 is aimed at drivers who want **presence, performance, and prestige** in a single package. It sacrifices some rear headroom and cargo practicality compared to a traditional SUV, but in return delivers a striking design, sporty character, and premium comfort that set it apart in the luxury SUV segment.\n",
+    "features": [
+      "Body style: Mid-size luxury coupe-SUV",
+      "Platform: BMW CLAR",
+      "Drivetrain: AWD (xDrive)",
+      "Engine: 3.0L turbocharged inline-6 (B58)",
+      "Output: ~335 hp / ~330 lb-ft",
+      "Transmission: 8-speed automatic",
+      "0–60 mph: ~5.3 s",
+      "Fuel economy (EPA est.): ~21 city / 25 highway",
+      "Seating: 5",
+      "Towing capacity: up to ~7",
+      "200 lb (properly equipped)",
+      "Panoramic glass roof",
+      "LED adaptive headlights",
+      "LED tail lights",
+      "M Sport exterior styling",
+      "dual exhaust with trapezoidal finishers",
+      "20–22 inch alloy wheels",
+      "adaptive suspension",
+      "power tailgate",
+      "hands-free tailgate",
+      "keyless entry",
+      "ambient interior lighting",
+      "leather upholstery",
+      "power heated front seats",
+      "memory seats",
+      "heated steering wheel",
+      "tri-zone automatic climate control",
+      "BMW iDrive infotainment",
+      "large curved display (instrument + center)",
+      "wireless Apple CarPlay",
+      "wireless Android Auto",
+      "navigation with real-time traffic",
+      "premium sound system (Harman Kardon optional)",
+      "head-up display",
+      "wireless phone charging",
+      "multiple USB-C ports",
+      "adaptive cruise control",
+      "lane departure warning",
+      "blind-spot monitoring",
+      "parking sensors",
+      "surround-view camera",
+      "automatic emergency braking",
+      "traffic sign recognition"
+    ],
+    "commonIssues": [
+      "iDrive software glitches",
+      "occasional infotainment freezes",
+      "adaptive suspension wear over time",
+      "air suspension leaks (if equipped)",
+      "brake squeal with M Sport brakes",
+      "premature tire wear due to staggered setup",
+      "door handle comfort access sensor failure",
+      "panoramic roof rattles",
+      "battery drain from background modules",
+      "coolant expansion tank cracks (B58)",
+      "coil pack failures",
+      "oil filter housing gasket seepage",
+      "transfer case fluid wear if not serviced"
+    ],
+    "specificIssues": [],
+    "history": [],
+    "documents": [
+      {
+        "name": "CarFax Report",
+        "type": "pdf",
+        "url": "http://localhost:5000/uploads/Talkstuff/application/2026/01/08/receipt_AMM-PAY-000008__1_-e1b2873a-79dd-4afd-b7c1-bd88013d9058.pdf",
+        "mimeType": "application/pdf",
+        "size": 111566,
+        "fileId": "695ffff9296074f48aa1e572"
+      },
+      {
+        "name": "Ownership Document",
+        "type": "pdf",
+        "url": "http://localhost:5000/uploads/Talkstuff/application/2026/01/08/RECEIPT_AMM-PAY-000008__2_-1901e80b-243d-4bb8-a7c2-7783c514f889.pdf",
+        "mimeType": "application/pdf",
+        "size": 111392,
+        "fileId": "6960001f296074f48aa1e575"
+      }
+    ],
+    "imageUrl": "http://localhost:5000/uploads/Talkstuff/image/2026/01/08/20260104_044955-ac68dea4-6c55-4820-841e-86a2d52d4cf4.jpg",
+    "mediaGallery": [
+      {
+        "url": "http://localhost:5000/uploads/Talkstuff/image/2026/01/08/20260104_044955-c6911e3d-f143-4a00-8f6e-9ae1c45db51b.jpg",
+        "annotation": "Front View"
+      },
+      {
+        "url": "http://localhost:5000/uploads/Talkstuff/image/2026/01/08/bmw-sideview-e768cbfa-bed0-4526-8b2b-ec2d798fd7e0.jpg",
+        "annotation": "Side View"
+      },
+      {
+        "url": "http://localhost:5000/uploads/Talkstuff/image/2026/01/08/bwm-back-3f96eae2-c6eb-4368-89f6-78a88c9fa62c.jpg",
+        "annotation": "Rear View"
+      },
+      {
+        "url": "http://localhost:5000/uploads/Talkstuff/image/2026/01/08/bwm-interior-2b9c16c3-3c2a-4ae8-a74c-b4ac9a850785.jpg",
+        "annotation": "Interior View"
+      }
+    ],
+    "onHomePageCarousel": false,
+    "isNewArrival": false,
+    "isAHotDeal": false,
+    "availableUnits": 5,
+    "isAvailable": true,
+    "installmentOptions": {
+      "allowablePeriods": [
+        6,
+        12,
+        18
+      ],
+      "downPaymentPercent": 40
+    },
+    "isApproved": false,
+    "isActive": true,
+    "__v": 0
+  }
+]

@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  mongodb-test:
+    image: mongo:7.0
+    container_name: mongodb-automobil-mart-test
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: automobil-mart-test
+    volumes:
+      - mongodb-test-data:/data/db
+    networks:
+      - test-network
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+volumes:
+  mongodb-test-data:
+    driver: local
+
+networks:
+  test-network:
+    driver: bridge

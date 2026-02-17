@@ -216,8 +216,8 @@ venv/
     "posttest": "npm run report:html",
     "ci:smoke": "cucumber-js --tags '@smoke' --format json:reports/cucumber-report.json",
     "ci:regression": "cucumber-js --tags 'not @wip' --parallel --format json:reports/cucumber-report.json",
-    "docker:build": "docker build -t car-purchase-tests .",
-    "docker:run": "docker run --rm car-purchase-tests"
+    "docker:build": "docker build -t automobil-mart-tests .",
+    "docker:run": "docker run --rm automobil-mart-tests"
   },
   "keywords": [
     "test-automation",
