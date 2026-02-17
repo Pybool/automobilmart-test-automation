@@ -1,5 +1,5 @@
 {
-  "name": "autombilmart-backend-test-setup",
+  "name": "@automobilmart/autombilmart-backend-test-setup",
   "version": "1.0.0",
   "description": "Complete backend test database setup with MongoDB and deterministic seeding",
   "scripts": {

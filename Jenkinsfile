@@ -24,8 +24,8 @@ pipeline {
     stage('Install Dependencies') {
       steps {
         sh 'npm ci'
-        // no need for --with-deps, browsers already installed
         sh 'npx playwright install'
+        sh 'npm install @automobilmart/autombilmart-backend-test-setup'
       }
     }
 
