@@ -10,7 +10,8 @@ pipeline {
     TOTAL_SHARDS  = '2'
     BASE_DB_NAME  = 'automobilmart_test_shard_'
     COMPOSE_FILE  = 'docker/docker-compose.test.yml'
-    BACKEND_IMAGE = 'backend-ci-image'
+    BACKEND_CI_IMAGE = 'backend-ci-image'
+    BACKEND_IMAGE= 'wormwood001/automobilmart-backend:dev'
     BACKEND_REPO  = 'https://github.com/Pybool/automobilmart.git#dev:server'
     // Shard ports start at 5001 to avoid colliding with shared infra on 5000
     SHARD_BASE_PORT = '5001'
@@ -42,11 +43,12 @@ pipeline {
     }
 
     // ─────────────────────────────────────────────
-    stage('Build Backend Image') {
+    stage('Pull Backend Image') {
       steps {
-        sh "docker build -t ${BACKEND_IMAGE} ${BACKEND_REPO}"
+        sh "docker pull ${BACKEND_IMAGE}"
       }
     }
+
 
     // ─────────────────────────────────────────────
     stage('Start Shared Infra') {
@@ -180,6 +182,9 @@ pipeline {
 
       // Tear down shared infra regardless of outcome
       sh "docker-compose -f ${COMPOSE_FILE} down -v || true"
+
+      // Remove the backend CI image to keep the host clean
+      sh "docker rmi ${BACKEND_CI_IMAGE} || true"
 
       // Remove the backend image to keep the host clean
       sh "docker rmi ${BACKEND_IMAGE} || true"
