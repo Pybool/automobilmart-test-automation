@@ -2,7 +2,9 @@ pipeline {
   agent {
     docker {
       image 'wormwood001/playwright-with-docker:v1.43.0'
-      args  '-v /var/run/docker.sock:/var/run/docker.sock -u root'
+      args  '-v /var/run/docker.sock:/var/run/docker.sock -u root \
+             -v $WORKSPACE/.docker-cache:/root/.cache \
+             -v $WORKSPACE/.npm:/root/.npm'
     }
   }
 
@@ -13,7 +15,8 @@ pipeline {
     BACKEND_CI_IMAGE   = 'backend-ci-image'
     BACKEND_IMAGE      = 'wormwood001/automobilmart-backend:dev'
     BACKEND_REPO       = 'https://github.com/Pybool/automobilmart.git#dev:server'
-    SHARD_BASE_PORT    = '5001' // Shard ports start at 5001
+    SHARD_BASE_PORT    = '5001'
+    PLAYWRIGHT_BROWSERS_PATH = '/root/.cache/playwright'
   }
 
   options {
@@ -24,60 +27,75 @@ pipeline {
 
   stages {
 
-    // ─────────────────────────────────────────────
-    stage('Checkout') {
+    stage('Prepare Cache') {
       steps {
-        checkout scm
+        sh '''
+          mkdir -p $WORKSPACE/.docker-cache/playwright
+          mkdir -p $WORKSPACE/.docker-cache/node_modules
+          mkdir -p $WORKSPACE/.npm
+          chmod -R 777 $WORKSPACE/.docker-cache
+          echo "✅ Docker + Playwright + NPM cache folders ready"
+        '''
       }
     }
 
-    // ─────────────────────────────────────────────
+
+    stage('Checkout') {
+      steps { checkout scm }
+    }
+
     stage('Install Dependencies') {
       steps {
-        sh 'npm ci'
-        sh 'npx playwright install --with-deps'
-        sh 'npm install @automobilmart/autombilmart-backend-test-setup'
+        sh '''
+          # Only install Node modules if missing
+          if [ ! -d "$WORKSPACE/.docker-cache/node_modules" ]; then
+            npm ci --cache $WORKSPACE/.npm
+            cp -r node_modules $WORKSPACE/.docker-cache/node_modules
+          else
+            echo "Node modules cache found, reusing..."
+            cp -r $WORKSPACE/.docker-cache/node_modules node_modules
+          fi
+
+          # Only install Playwright browsers if missing
+          if [ ! -d "$PLAYWRIGHT_BROWSERS_PATH" ]; then
+            npx playwright install --with-deps
+          else
+            echo "Playwright browsers cache found, reusing..."
+          fi
+
+          npm install @automobilmart/autombilmart-backend-test-setup
+        '''
       }
     }
 
-    // ─────────────────────────────────────────────
     stage('Pull Backend Image') {
-      steps {
-        sh "docker pull ${BACKEND_IMAGE}"
-      }
+      steps { sh "docker pull ${BACKEND_IMAGE}" }
     }
 
-    // ─────────────────────────────────────────────
     stage('Start Shared Infra') {
       steps {
-        // Use 'docker compose' instead of 'docker-compose'
         sh "docker compose -f ${COMPOSE_FILE} up -d --build"
 
-        // Poll until MongoDB is ready
         sh '''
-          echo "Waiting for MongoDB..."
+          # Poll MongoDB
           for i in $(seq 1 30); do
-            docker exec $(docker compose -f docker/docker-compose.test.yml ps -q mongodb-test) \
+            docker exec $(docker compose -f ${COMPOSE_FILE} ps -q mongodb-test) \
               mongosh --eval "db.adminCommand('ping')" --quiet && break
-            echo "  attempt $i/30 — retrying in 3s"
+            echo "MongoDB not ready, attempt $i/30"
             sleep 3
           done
-        '''
 
-        // Poll until Redis is ready
-        sh '''
-          echo "Waiting for Redis..."
+          # Poll Redis
           for i in $(seq 1 30); do
-            docker exec $(docker compose -f docker/docker-compose.test.yml ps -q redis-test) \
+            docker exec $(docker compose -f ${COMPOSE_FILE} ps -q redis-test) \
               redis-cli ping | grep -q PONG && break
-            echo "  attempt $i/30 — retrying in 3s"
+            echo "Redis not ready, attempt $i/30"
             sleep 3
           done
         '''
       }
     }
 
-    // ─────────────────────────────────────────────
     stage('Shard Execution') {
       steps {
         script {
@@ -103,10 +121,10 @@ pipeline {
 
                 try {
                   sh """
-                    echo "==> [Shard ${idx}] Cleaning DB: ${dbName}"
+                    echo "==> Cleaning DB: ${dbName}"
                     TEST_MONGODB_URI=${dbUri} node scripts/clean-db.js
 
-                    echo "==> [Shard ${idx}] Starting backend on port ${port}"
+                    echo "==> Starting backend on port ${port}"
                     docker run -d \
                       --name ${backendName} \
                       --network host \
@@ -122,17 +140,17 @@ pipeline {
                       -e HUGGING_FACE_TOKEN=${HUGGING_FACE_TOKEN} \
                       ${env.BACKEND_IMAGE}
 
-                    echo "==> [Shard ${idx}] Waiting for backend health..."
+                    echo "==> Waiting for backend health..."
                     for i in \$(seq 1 20); do
                       curl -sf http://localhost:${port}/health && break
-                      echo "  attempt \$i/20 — retrying in 3s"
+                      echo "Backend not ready, attempt \$i/20"
                       sleep 3
                     done
 
-                    echo "==> [Shard ${idx}] Seeding DB: ${dbName}"
+                    echo "==> Seeding DB: ${dbName}"
                     npx db-seeder --cars 500 --db-uri ${dbUri}
 
-                    echo "==> [Shard ${idx}] Running Playwright shard ${playwrightShard}"
+                    echo "==> Running Playwright shard ${playwrightShard}"
                     BASE_URL=http://localhost:${port} \
                     TEST_MONGODB_URI=${dbUri} \
                     npx playwright test tests/api \
@@ -141,7 +159,7 @@ pipeline {
                   """
                 } finally {
                   sh """
-                    echo "==> [Shard ${idx}] Tearing down backend container"
+                    echo "==> Tearing down backend container"
                     docker stop  ${backendName} || true
                     docker rm -f ${backendName} || true
                   """
@@ -149,7 +167,6 @@ pipeline {
               }
             }
           }
-
           parallel shards
         }
       }
@@ -169,10 +186,7 @@ pipeline {
         reportName           : 'Playwright Report'
       ])
 
-      // Tear down shared infra
       sh "docker compose -f ${COMPOSE_FILE} down -v || true"
-
-      // Remove backend images
       sh "docker rmi ${BACKEND_CI_IMAGE} || true"
       sh "docker rmi ${BACKEND_IMAGE} || true"
 
@@ -182,12 +196,7 @@ pipeline {
       )
     }
 
-    success {
-      echo '✅ All shards passed.'
-    }
-
-    failure {
-      echo '❌ One or more shards failed — check the Playwright report above.'
-    }
+    success { echo '✅ All shards passed.' }
+    failure { echo '❌ One or more shards failed — check the Playwright report.' }
   }
 }
