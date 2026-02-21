@@ -7,8 +7,9 @@
     "test:smoke": "cucumber-js --tags '@smoke'",
     "test:regression": "cucumber-js --tags 'not @wip and not @manual'",
     "test:critical": "cucumber-js --tags '@critical'",
-    "test": "npm run test:db:setup && npm run test:db:seed && playwright test && npm run test:db:teardown",
-    "test:api": "npm run test:db:setup && npm run test:db:seed && playwright test tests/api && npm run test:db:teardown",
+    "test": "npm run test:db:seed && playwright test",
+    "test:api": "npx playwright test tests/api --workers=2",
+    "test:api:smoke": "npx playwright test tests/api --grep @smoke --workers=2",
     "test:e2e": "cucumber-js --tags '@e2e'",
     "test:contract": "npm run test:contract:consumer && npm run test:contract:provider",
     "test:contract:consumer": "jest --testMatch='**/contract/**/*.consumer.spec.ts'",
@@ -66,6 +67,7 @@
     "@playwright/test": "^1.40.1",
     "allure-commandline": "^2.25.0",
     "allure-cucumberjs": "^2.9.1",
+    "allure-playwright": "^3.4.5",
     "axios": "^1.6.2",
     "date-fns": "^2.30.0",
     "dotenv": "^16.3.1",
@@ -90,6 +92,7 @@
     "mongoose": "^8.0.3",
     "prettier": "^3.1.0",
     "ts-jest": "^29.1.1",
+    "ts-node": "^10.9.2",
     "typescript": "^5.3.3"
   },
   "engines": {

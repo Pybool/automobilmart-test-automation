@@ -1,6 +1,14 @@
 import { Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
 
+export interface ILoginPage  {
+  goto(): Promise<void>;
+  login(email: string, password: string): Promise<void>;
+  getErrorMessage(): Promise<string>;
+  isLoginSuccessful(): Promise<boolean>;
+  clickForgotPassword(): Promise<void>;
+}
+
 export class LoginPage extends BasePage {
   private readonly emailInput: Locator;
   private readonly passwordInput: Locator;

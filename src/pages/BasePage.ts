@@ -8,7 +8,7 @@ export abstract class BasePage {
   }
 
   protected async waitForPageLoad(): Promise<void> {
-    await this.page.waitForLoadState('networkidle');
+    // await this.page.waitForLoadState('networkidle');
   }
 
   async getTitle(): Promise<string> {

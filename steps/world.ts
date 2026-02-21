@@ -1,6 +1,14 @@
 import { IWorldOptions, World, setWorldConstructor } from '@cucumber/cucumber';
 import { Browser, BrowserContext, Page, chromium, firefox, webkit } from '@playwright/test';
 import { Config } from '@config/test-config';
+import { ILoginPage  } from '@pages/LoginPage';
+
+interface SearchPage {  }
+interface CheckoutPage {  }
+
+interface TestData {
+  [key: string]: unknown;
+}
 
 export interface CustomWorld extends World {
   browser?: Browser;
@@ -8,10 +16,10 @@ export interface CustomWorld extends World {
   page?: Page;
   config: Config;
   currentUser?: { email: string };
-  testData?: any;
-  loginPage?: any;
-  searchPage?: any;
-  checkoutPage?: any;
+  testData?: TestData;
+  loginPage?: ILoginPage ;
+  searchPage?: SearchPage;
+  checkoutPage?: CheckoutPage;
 }
 
 export class CustomWorldImpl extends World implements CustomWorld {
@@ -20,7 +28,10 @@ export class CustomWorldImpl extends World implements CustomWorld {
   page?: Page;
   config: Config;
   currentUser?: { email: string };
-  testData?: any;
+  testData?: TestData;
+  loginPage?: ILoginPage ;
+  searchPage?: SearchPage;
+  checkoutPage?: CheckoutPage;
 
   constructor(options: IWorldOptions) {
     super(options);

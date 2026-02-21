@@ -1,32 +1,39 @@
 version: '3.8'
 
 services:
-  test-runner:
-    build: .
-    environment:
-      - BASE_URL=https://staging.automobilmart.com
-      - HEADLESS=true
-      - PARALLEL_WORKERS=4
-    volumes:
-      - ./reports:/app/reports
-      - ./allure-results:/app/allure-results
-    networks:
-      - test-network
+    mongo-test:
+        image: mongo:7
+        container_name: mongo-test
+        ports:
+          - "27018:27017"
+        command: >
+          mongod --replSet rs0 --bind_ip_all
+#   test-runner:
+#     build: .
+#     environment:
+#       - BASE_URL=https://staging.automobilmart.com
+#       - HEADLESS=true
+#       - PARALLEL_WORKERS=4
+#     volumes:
+#       - ./reports:/app/reports
+#       - ./allure-results:/app/allure-results
+#     networks:
+#       - test-network
 
-  postgres:
-    image: postgres:15-alpine
-    environment:
-      POSTGRES_DB: car_purchase_test
-      POSTGRES_USER: testuser
-      POSTGRES_PASSWORD: testpass
-    ports:
-      - "5432:5432"
-    networks:
-      - test-network
+#   postgres:
+#     image: postgres:15-alpine
+#     environment:
+#       POSTGRES_DB: car_purchase_test
+#       POSTGRES_USER: testuser
+#       POSTGRES_PASSWORD: testpass
+#     ports:
+#       - "5432:5432"
+#     networks:
+#       - test-network
 
-networks:
-  test-network:
-    driver: bridge
+# networks:
+#   test-network:
+#     driver: bridge
 
 
 # docker run -d --name jenkins -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home -v //var/run/docker.sock:/var/run/docker.sock --user root jenkins/jenkins:lts

@@ -1,4 +1,3 @@
-
 export class TestDataFactory {
   private counter = 0;
   private readonly instanceId: string;
@@ -18,6 +17,20 @@ export class TestDataFactory {
 
   generateEmail(domain = 'automobilmart.com'): string {
     return `qa.${this.instanceId}${this.nextId()}@${domain}`;
+  }
+
+  generateInvalidEmail(): string {
+    const id = this.nextId();
+    const variants = [
+      `plainaddress${id}`,
+      `@missinglocal${id}`,
+      `missingdomain@${id}`,
+      `user@.com${id}`,
+      `user@com${id}`,
+    ];
+
+    const index = Math.floor(Math.random() * variants.length);
+    return variants[index];
   }
 
   generateUsername(): string {

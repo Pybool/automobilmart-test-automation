@@ -8,7 +8,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 4 : undefined,
+  workers: process.env.CI ? Number(process.env.PARALLEL_WORKERS) : 1,
+  globalSetup: require.resolve("./scripts/global-setup"),
+  globalTeardown: require.resolve("./scripts/global-teardown"),
   reporter: [
     ['html', { outputFolder: 'reports/playwright-html' }],
     ['json', { outputFile: 'reports/playwright-report.json' }],

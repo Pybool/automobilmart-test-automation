@@ -1,4 +1,4 @@
-import { APIRequestContext } from '@playwright/test';
+import { APIRequestContext, APIResponse } from '@playwright/test';
 import { IApiRoute } from './routes/api.routes';
 import { Config } from '@config/test-config';
 
@@ -9,12 +9,15 @@ export class BaseApiClient {
   constructor(protected request: APIRequestContext) {}
 
   /** Set the auth token from fixtures or login */
-  setToken(token: string) {
+  setToken(token: string): void {
     this.token = token;
   }
 
   /** Return request options including auth headers if required */
-  protected getRequestOptions(route: IApiRoute, data?: any) {
+  protected getRequestOptions<T>(
+    route: IApiRoute,
+    data?: T
+  ): { data?: T; headers?: { Authorization: string } } {
     const headers =
       route.requiresAuth && this.token ? { Authorization: `Bearer ${this.token}` } : undefined;
 
@@ -28,35 +31,42 @@ export class BaseApiClient {
     return `${this.config.apiBaseUrl}/${url}`;
   }
 
-  /** Dynamic request method for any route */
+  /** Dynamic request methods for any route */
   callRoute = {
-    get: async <T = any>(route: IApiRoute) => {
+    get: async <Res>(route: IApiRoute): Promise<{ body: Res }> => {
       const res = await this.request.get(
         this.resolveRoute(route.URL),
         this.getRequestOptions(route)
       );
-      return res.json() as Promise<T>;
+      const body = (await res.json()) as Res;
+      return Object.assign(res, { body });
     },
-    post: async <T = any>(route: IApiRoute, data?: any) => {
+
+    post: async <Req, Res>(route: IApiRoute, data?: Req): Promise<APIResponse & { body: Res }> => {
       const res = await this.request.post(
         this.resolveRoute(route.URL),
         this.getRequestOptions(route, data)
       );
-      return res.json() as Promise<T>;
+      const body = (await res.json()) as Res;
+      return Object.assign(res, { body });
     },
-    put: async <T = any>(route: IApiRoute, data?: any) => {
+
+    put: async <Req, Res>(route: IApiRoute, data?: Req): Promise<APIResponse & { body: Res }> => {
       const res = await this.request.put(
         this.resolveRoute(route.URL),
         this.getRequestOptions(route, data)
       );
-      return res.json() as Promise<T>;
+      const body = (await res.json()) as Res;
+      return Object.assign(res, { body });
     },
-    delete: async <T = any>(route: IApiRoute) => {
+
+    delete: async <Res>(route: IApiRoute): Promise<APIResponse & { body: Res }> => {
       const res = await this.request.delete(
         this.resolveRoute(route.URL),
         this.getRequestOptions(route)
       );
-      return res.json() as Promise<T>;
+      const body = (await res.json()) as Res;
+      return Object.assign(res, { body });
     },
   };
 }
