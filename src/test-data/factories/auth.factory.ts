@@ -1,4 +1,4 @@
-export class TestDataFactory {
+export class AuthDataFactory {
   private counter = 0;
   private readonly instanceId: string;
 
@@ -17,6 +17,10 @@ export class TestDataFactory {
 
   generateEmail(domain = 'automobilmart.com'): string {
     return `qa.${this.instanceId}${this.nextId()}@${domain}`;
+  }
+
+  generateAdminEmail(domain = 'automobilmart.com'): string {
+    return `qa.admin@${domain}`;
   }
 
   generateInvalidEmail(): string {

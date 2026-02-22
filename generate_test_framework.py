@@ -329,7 +329,7 @@ export default defineConfig({
     ['allure-playwright']
   ],
   use: {
-    baseURL: process.env.BASE_URL || 'https://staging.automobilmart.com',
+    baseURL: process.env.BASE_URL || 'http://localhost:8000',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
@@ -454,7 +454,7 @@ module.exports = {
 
     ".env.example": """# Environment Configuration
 NODE_ENV=test
-BASE_URL=https://staging.automobilmart.com
+BASE_URL=http://localhost:8000
 API_BASE_URL=https://api.staging.automobilmart.com
 HEADLESS=true
 BROWSER=chromium
@@ -535,7 +535,7 @@ services:
   test-runner:
     build: .
     environment:
-      - BASE_URL=https://staging.automobilmart.com
+      - BASE_URL=http://localhost:8000
       - HEADLESS=true
       - PARALLEL_WORKERS=4
     volumes:
@@ -1854,7 +1854,7 @@ AfterAll(async function () {
   readonly timeout: number;
 
   constructor() {
-    this.baseUrl = process.env.BASE_URL || 'https://staging.automobilmart.com';
+    this.baseUrl = process.env.BASE_URL || 'http://localhost:8000';
     this.apiBaseUrl = process.env.API_BASE_URL || 'https://api.staging.automobilmart.com';
     this.defaultPassword = process.env.DEFAULT_PASSWORD || 'Test@123';
     this.adminEmail = process.env.ADMIN_USERNAME || 'admin@test.com';

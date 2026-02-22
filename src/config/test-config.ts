@@ -7,7 +7,7 @@ export class Config {
   readonly timeout: number;
 
   constructor() {
-    this.baseUrl = process.env.BASE_URL || 'https://staging.automobilmart.com';
+    this.baseUrl = process.env.BASE_URL || 'http://localhost:8000';
     this.apiBaseUrl = process.env.API_BASE_URL || 'https://api.staging.automobilmart.com';
     this.defaultPassword = process.env.DEFAULT_PASSWORD || 'Test@123';
     this.adminEmail = process.env.ADMIN_USERNAME || 'admin@test.com';

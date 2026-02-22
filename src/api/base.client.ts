@@ -8,19 +8,16 @@ export class BaseApiClient {
 
   constructor(protected request: APIRequestContext) {}
 
-  /** Set the auth token from fixtures or login */
   setToken(token: string): void {
     this.token = token;
   }
 
-  /** Return request options including auth headers if required */
   protected getRequestOptions<T>(
     route: IApiRoute,
     data?: T
   ): { data?: T; headers?: { Authorization: string } } {
     const headers =
       route.requiresAuth && this.token ? { Authorization: `Bearer ${this.token}` } : undefined;
-
     return {
       data,
       ...(headers ? { headers } : {}),
@@ -29,6 +26,10 @@ export class BaseApiClient {
 
   private resolveRoute(url: string): string {
     return `${this.config.apiBaseUrl}/${url}`;
+  }
+
+  private getAuthHeaders(): Record<string, string> {
+    return this.token ? { Authorization: `Bearer ${this.token}` } : {};
   }
 
   /** Dynamic request methods for any route */
@@ -65,6 +66,19 @@ export class BaseApiClient {
         this.resolveRoute(route.URL),
         this.getRequestOptions(route)
       );
+      const body = (await res.json()) as Res;
+      return Object.assign(res, { body });
+    },
+
+    // Accepts a pre-built FormData so callers control field names and repetition
+    postMultipart: async <Res>(
+      route: IApiRoute,
+      form: FormData
+    ): Promise<APIResponse & { body: Res }> => {
+      const res = await this.request.post(this.resolveRoute(route.URL), {
+        headers: this.getAuthHeaders(),
+        multipart: form,
+      });
       const body = (await res.json()) as Res;
       return Object.assign(res, { body });
     },

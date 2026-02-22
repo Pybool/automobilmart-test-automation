@@ -11,7 +11,7 @@ services:
 #   test-runner:
 #     build: .
 #     environment:
-#       - BASE_URL=https://staging.automobilmart.com
+#       - BASE_URL=http://localhost:8000
 #       - HEADLESS=true
 #       - PARALLEL_WORKERS=4
 #     volumes:

@@ -1,4 +1,4 @@
-import { TestDataFactory } from 'src/test-data/factory';
+import { AuthDataFactory } from 'src/test-data/factories/auth.factory';
 import { API_ROUTES } from '../routes/api.routes';
 import { BaseApiClient } from '@api/base.client';
 import { APIResponse } from '@playwright/test';
@@ -45,7 +45,7 @@ interface UserProfileResponse {
 }
 
 export class AuthApi extends BaseApiClient {
-  private factory = new TestDataFactory();
+  private factory = new AuthDataFactory();
 
   /** Sends OTP for login/registration */
   async sendLoginOtp(shouldSendValidEmail: boolean = true): Promise<{
@@ -57,6 +57,24 @@ export class AuthApi extends BaseApiClient {
 
     const email = shouldSendValidEmail
       ? this.factory.generateEmail()
+      : this.factory.generateInvalidEmail();
+
+    const response = await this.callRoute.post<RequestOtpPayload, RequestOtpResponse>(route, {
+      email,
+    });
+
+    return { email, body: response.body, response };
+  }
+
+  async sendAdminLoginOtp(shouldSendValidEmail: boolean = true): Promise<{
+    email: string;
+    body: RequestOtpResponse;
+    response: APIResponse & { body: RequestOtpResponse };
+  }> {
+    const route = API_ROUTES.REQUEST_OTP;
+
+    const email = shouldSendValidEmail
+      ? this.factory.generateAdminEmail()
       : this.factory.generateInvalidEmail();
 
     const response = await this.callRoute.post<RequestOtpPayload, RequestOtpResponse>(route, {
@@ -84,8 +102,7 @@ export class AuthApi extends BaseApiClient {
       data.otp = otp;
     }
     const response = await this.callRoute.post<VerifyOtpPayload, VerifyOtpResponse>(route, data);
-
-    this.setToken(response.body.data.accessToken);
+    if (response.body.data.accessToken) this.setToken(response.body.data.accessToken);
 
     return { email, body: response.body, response };
   }
@@ -93,7 +110,6 @@ export class AuthApi extends BaseApiClient {
   /** Automatically passes token if route requires auth */
   async getUserProfile(): Promise<{ body: UserProfileResponse }> {
     const route = API_ROUTES.GET_USER_PROFILE;
-
     const response = await this.callRoute.get<UserProfileResponse>(route);
     return response;
   }

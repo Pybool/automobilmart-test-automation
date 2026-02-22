@@ -1,8 +1,18 @@
-import { APIResponse, test as base, expect } from '@playwright/test';
+import {
+  APIResponse,
+  test as base,
+  expect,
+  request as req,
+  APIRequestContext,
+} from '@playwright/test';
+
 import { AuthApi, UserAttrs } from '../api/clients/auth.api';
-import { TestDataFactory } from '../test-data/factory';
+import { AuthDataFactory } from '../test-data/factories/auth.factory';
 import { connectTestDB } from './mongo-fixture';
 import mongoose from 'mongoose';
+import { BrandsApi } from '@api/clients/brands.api';
+import { BrandFactory } from 'src/test-data/factories/brand.factory';
+import { Config } from '@config/test-config';
 
 type BombardOptions<T> = {
   requestFn: () => Promise<APIResponse & { body: T }>;
@@ -12,25 +22,41 @@ type BombardOptions<T> = {
 
 type TestFixtures = {
   authApi: AuthApi;
+  brandsApi: BrandsApi;
   authToken: string;
   authProfile: UserAttrs;
-  dataFactory: TestDataFactory;
+  dataFactory: AuthDataFactory;
+  brandFactory: BrandFactory;
   bombardEndpoint: <T>(options: BombardOptions<T>) => Promise<(APIResponse & { body: T })[]>;
   db: null;
+  adminRequest: APIRequestContext;
 };
 
 export const test = base.extend<TestFixtures>({
-  // Test data factory
+  // ----------------------------
+  // Test Data Factories
+  // ----------------------------
+
   dataFactory: async ({}, use) => {
-    await use(new TestDataFactory());
+    await use(new AuthDataFactory());
   },
 
-  // API client fixture
+  brandFactory: async ({}, use) => {
+    await use(new BrandFactory());
+  },
+
+  // ----------------------------
+  // Base Auth API (unauthenticated)
+  // ----------------------------
+
   authApi: async ({ request }, use) => {
     await use(new AuthApi(request));
   },
 
-  // Login user and provide token
+  // ----------------------------
+  // Normal User Token
+  // ----------------------------
+
   authToken: async ({ authApi }, use) => {
     const { email, body } = await authApi.sendLoginOtp();
     if (!body.status) throw new Error('Failed to send OTP');
@@ -41,17 +67,71 @@ export const test = base.extend<TestFixtures>({
     await use(response.body.data.accessToken);
   },
 
-  // Fetch user profile
-  authProfile: async ({ authApi }, use) => {
-    const response = await authApi.getUserProfile();
-    const profile = response.body;
-    if (!profile.status || !profile) throw new Error('Failed to fetch profile');
+  // ----------------------------
+  // Admin Authenticated Request Context
+  // req.newContext() has no baseURL, so all URLs must be absolute.
+  // ----------------------------
 
-    expect(profile.data.email).toContain('qa.');
-    await use(profile.data);
+  adminRequest: async ({}, use) => {
+    const config = new Config();
+    const baseUrl = config.apiBaseUrl; // e.g. "http://localhost:3000"
+    const email = new AuthDataFactory().generateAdminEmail();
+
+    const tempContext = await req.newContext({ baseURL: baseUrl });
+
+    const otpRes = await tempContext.post('/api/v1/auth/email/request-otp', {
+      data: { email },
+    });
+    if (!otpRes.ok()) throw new Error(`Failed to send admin OTP: ${otpRes.status()}`);
+
+    const verifyRes = await tempContext.post('/api/v1/auth/email/verify-otp', {
+      data: { email, otp: '000000' },
+    });
+    if (!verifyRes.ok()) throw new Error(`Failed to verify admin OTP: ${verifyRes.status()}`);
+
+    const verifyBody = (await verifyRes.json()) as { data: { accessToken: string } };
+    const token = verifyBody.data.accessToken;
+
+    // New context with auth baked in — this propagates automatically to all
+    // requests made via this context, including multipart uploads.
+    const authContext = await req.newContext({
+      baseURL: baseUrl,
+      extraHTTPHeaders: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    await use(authContext);
+
+    await authContext.dispose();
+    await tempContext.dispose();
   },
 
-  // Bombard endpoint fixture
+  // ----------------------------
+  // Authenticated Brands API
+  // Uses adminRequest context — auth is carried via extraHTTPHeaders,
+  // no need to call setToken() on the client.
+  // ----------------------------
+
+  brandsApi: async ({ adminRequest }, use) => {
+    await use(new BrandsApi(adminRequest));
+  },
+
+  // ----------------------------
+  // Authenticated Profile
+  // ----------------------------
+
+  authProfile: async ({ adminRequest }, use) => {
+    const authApi = new AuthApi(adminRequest);
+    const response = await authApi.getUserProfile();
+    if (!response.body.status) throw new Error('Failed to fetch profile');
+    await use(response.body.data);
+  },
+
+  // ----------------------------
+  // Bombard Endpoint Utility
+  // ----------------------------
+
   bombardEndpoint: async ({}, use) => {
     const fn = async <T>(options: BombardOptions<T>): Promise<(APIResponse & { body: T })[]> => {
       const results = await Promise.all(
@@ -60,8 +140,8 @@ export const test = base.extend<TestFixtures>({
 
       if (options.expectBodyStatus !== undefined) {
         results.forEach((r) => {
-          if ('body' in r && 'status' in r.body) {
-            expect(r.body.status).toBe(options.expectBodyStatus);
+          if ('body' in r && r.body !== null && typeof r.body === 'object' && 'status' in r.body) {
+            expect((r.body as { status: unknown }).status).toBe(options.expectBodyStatus);
           }
         });
       }
@@ -72,7 +152,10 @@ export const test = base.extend<TestFixtures>({
     await use(fn);
   },
 
-  // DB fixture
+  // ----------------------------
+  // Database Fixture
+  // ----------------------------
+
   db: async ({}, use) => {
     await connectTestDB();
     await use(null);
