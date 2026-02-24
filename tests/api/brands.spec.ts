@@ -1,128 +1,169 @@
-import { test, expect } from '../../src/fixtures/fixtures';
+import mongoose from 'mongoose';
+
+import { test, expect, BombardResponse } from '../../src/fixtures/fixtures';
+import { CreateBrandResponse } from '@api/clients/brands.api';
 
 test.describe('Brand Management API', () => {
-  test('@api @brand Admin creates brand successfully', async ({ brandsApi, brandFactory }) => {
+  test('@api @brand @smoke Admin creates brand successfully', async ({
+    brandsApi,
+    brandFactory,
+  }) => {
     const brand = brandFactory.randomlySelectBrand();
-
     const response = await brandsApi.createBrand(brand);
-
     expect(response.response.status()).toBe(201);
     expect(response.body.status).toBe(true);
-    // expect(response.body.data.message).toBe('Brand created Sucessfully');
+    expect(response.body.message).toBe('Brand created successfully');
   });
 
-  //   test.describe('❌ Validation Cases', () => {
+  test('@api @brand Admin deactivates brand successfully', async ({ brandsApi, brandFactory }) => {
+    const brand = brandFactory.randomlySelectBrand();
+    const response = await brandsApi.createBrand(brand);
+    if (response.body.data?._id) {
+      const deleted = await brandsApi.deleteBrand(response.body.data?._id, false);
+      expect(deleted.status()).toBe(200);
+      expect(deleted.body.status).toBe(true);
+      expect((deleted.body.data as {isActive: boolean}).isActive).toBe(false);
+    }else{
+      throw new Error('Brand ID not returned from createBrand');
+    }
+  });
 
-  //     test('Should fail if name missing', async ({ brandsApi }) => {
-  //       const response = await brandsApi.createBrand({ country: 'Germany' });
-  //       expect(response.status()).toBe(400);
-  //     });
+  test('@api @brand Deleting non-existing brand returns 404', async ({ brandsApi }) => {
+    const fakeId = new mongoose.Types.ObjectId().toString();
+    const response = await brandsApi.deleteBrand(fakeId, false);
+    expect(response.status()).toBe(404);
+  });
+});
 
-  //     test('Should fail if name empty', async ({ brandsApi }) => {
-  //       const response = await brandsApi.createBrand({ name: '' });
-  //       expect(response.status()).toBe(400);
-  //     });
+test.describe('Authorization', () => {
+  test('@api @brand Non-admin cannot create brand', async ({ brandsPublicApi, brandFactory }) => {
+    const brand = brandFactory.randomlySelectBrand();
+    const response = await brandsPublicApi.createBrand(brand);
+    expect(response.response.status()).toBe(403);
+  });
 
-  //     test('Should fail if duplicate brand', async ({ brandsApi }) => {
-  //       const payload = { name: 'Audi', country: 'Germany' };
-  //       await brandsApi.createBrand(payload);
+  test('@api @brand No token returns 401', async ({ brandsNoAuthApi, brandFactory }) => {
+    const brand = brandFactory.randomlySelectBrand();
+    const response = await brandsNoAuthApi.createBrand(brand, 'missing-url');
+    expect(response.response.status()).toBe(401);
+  });
+});
 
-  //       const duplicate = await brandsApi.createBrand(payload);
-  //       expect(duplicate.status()).toBe(409);
-  //     });
+test.describe('Validation Cases', () => {
+  test.beforeEach(async ({ clearCollections }) => {
+    await clearCollections('vehiclebrands');
+  });
 
-  //     test('Should reject invalid characters', async ({ brandsApi }) => {
-  //       const response = await brandsApi.createBrand({ name: '@@@@' });
-  //       expect(response.status()).toBe(400);
-  //     });
+  test('@api @brand Should be created if a name is passed and url is not', async ({
+    brandsApi,
+    brandFactory,
+  }) => {
+    const brand = brandFactory.randomlySelectBrand();
+    const response = await brandsApi.createBrand(brand, 'missing-url');
+    expect(response.response.status()).toBe(201);
+    expect(response.body.status).toBe(true);
+    expect(response.body.message).toBe('Brand created successfully');
+  });
 
-  //   });
+  test('@api @brand Should fail if brand name missing', async ({ brandsApi, brandFactory }) => {
+    const brand = brandFactory.randomlySelectBrand();
+    const response = await brandsApi.createBrand(brand, 'missing-name');
+    expect(response.response.status()).toBe(400);
+    expect(response.body.message).toBe('Brand name is required');
+  });
 
-  //   test.describe('🔐 Authorization', () => {
+  test('@api @brand Should fail if invalid url is provided', async ({
+    brandsApi,
+    brandFactory,
+  }) => {
+    const brand = brandFactory.randomlySelectBrand();
+    const response = await brandsApi.createBrand(brand, 'invalid-url');
+    expect(response.response.status()).toBe(400);
+    expect(response.body.message).toBe('Invalid logo URL');
+  });
 
-  //     test('Non-admin cannot create brand', async ({ userApi }) => {
-  //       const response = await userApi.createBrand({ name: 'Lexus' });
-  //       expect(response.status()).toBe(403);
-  //     });
+  test('@api @brand Concurrency Test Should fail if duplicate brand name is created, but first attempt should pass', async ({
+    brandsApi,
+    brandFactory,
+    bombardEndpoint,
+  }) => {
+    const brand = brandFactory.randomlySelectBrand();
 
-  //     test('No token returns 401', async ({ publicApi }) => {
-  //       const response = await publicApi.createBrand({ name: 'Mazda' });
-  //       expect(response.status()).toBe(401);
-  //     });
+    const first = await brandsApi.createBrand(brand);
+    expect(first.response.status()).toBe(201);
 
-  //   });
+    const responses = await bombardEndpoint({
+      times: 3,
+      expectBodyStatus: false,
+      requestFn: () => brandsApi.createBrand(brand),
+    });
 
-  //   test.describe('📄 Get Brands', () => {
+    const typedResponses = responses as BombardResponse<CreateBrandResponse>[];
 
-  //     test('Should return paginated list', async ({ brandsApi }) => {
-  //       const response = await brandsApi.getBrands({ page: 1, limit: 10 });
+    typedResponses.forEach((r) => {
+      expect(r.response.status()).toBe(409);
+      expect(r.body.status).toBe(false);
+      expect(r.body.message).toBe('Duplicate Error');
+    });
+  });
 
-  //       expect(response.status()).toBe(200);
-  //       expect(Array.isArray(response.body.data)).toBe(true);
-  //     });
+  test('@api @brand Should reject invalid characters', async ({ brandsApi, brandFactory }) => {
+    const brand = brandFactory.randomlySelectBrand();
+    const response = await brandsApi.createBrand(brand, 'invalid-name');
+    expect(response.response.status()).toBe(400);
+    expect(response.body.message).toBe(
+      "Invalid brand name. Only letters, numbers, spaces, '-' and '&' are allowed, max 50 characters."
+    );
+  });
+});
 
-  //     test('Invalid pagination should fail', async ({ brandsApi }) => {
-  //       const response = await brandsApi.getBrands({ page: -1 });
-  //       expect(response.status()).toBe(400);
-  //     });
+test.describe('@api @brand Get Brands', () => {
+  test('Should return list of created brands for admin', async ({ brandsApi }) => {
+    const total = await brandsApi.bulkCreateBrands();
+    const response = await brandsApi.getAllBrands();
+    expect(response.response.status()).toBe(200);
+    expect(response.body.status).toBe(true);
+    expect(Array.isArray(response.body.data!.data)).toBe(true);
+    expect(response.body.data!.data!.length).toEqual(total);
+  });
 
-  //   });
+  test('@api @brand Should return list of created brands for public user', async ({
+    brandsPublicApi,
+  }) => {
+    const total = await brandsPublicApi.bulkCreateBrands();
+    const response = await brandsPublicApi.getAllBrands();
+    expect(response.response.status()).toBe(200);
+    expect(response.body.status).toBe(true);
+    expect(Array.isArray(response.body.data!.data)).toBe(true);
+    expect(response.body.data!.data!.length).toEqual(total);
+  });
 
-  //   test.describe('✏️ Update Brand', () => {
+  test('Should return list of created brands for unauthenticated public user', async ({
+    brandsNoAuthApi,
+  }) => {
+    const total = await brandsNoAuthApi.bulkCreateBrands();
+    const response = await brandsNoAuthApi.getAllBrands();
+    expect(response.response.status()).toBe(200);
+    expect(response.body.status).toBe(true);
+    expect(Array.isArray(response.body.data!.data)).toBe(true);
+    expect(response.body.data!.data!.length).toEqual(total);
+  });
 
-  //     test('Admin updates brand successfully', async ({ brandsApi }) => {
-  //       const created = await brandsApi.createBrand({ name: 'Volvo' });
+  test('Should return properly paginated response for users', async ({ brandsNoAuthApi }) => {
+    const filter = { page: 1, limit: 2 };
+    const totalSeeded = await brandsNoAuthApi.bulkCreateBrands(6);
+    const response = await brandsNoAuthApi.getAllBrands(filter);
 
-  //       const updated = await brandsApi.updateBrand(
-  //         created.body.data.id,
-  //         { name: 'Volvo Updated' }
-  //       );
-
-  //       expect(updated.status()).toBe(200);
-  //       expect(updated.body.data.name).toBe('Volvo Updated');
-  //     });
-
-  //     test('Update to duplicate name should fail', async ({ brandsApi }) => {
-  //       const b1 = await brandsApi.createBrand({ name: 'Toyota' });
-  //       const b2 = await brandsApi.createBrand({ name: 'Nissan' });
-
-  //       const response = await brandsApi.updateBrand(
-  //         b2.body.data.id,
-  //         { name: 'Toyota' }
-  //       );
-
-  //       expect(response.status()).toBe(409);
-  //     });
-
-  //   });
-
-  //   test.describe('🗑 Delete Brand', () => {
-
-  //     test('Admin deletes brand successfully', async ({ brandsApi }) => {
-  //       const created = await brandsApi.createBrand({ name: 'Kia' });
-
-  //       const deleted = await brandsApi.deleteBrand(created.body.data.id);
-  //       expect(deleted.status()).toBe(200);
-  //     });
-
-  //     test('Deleting non-existing brand returns 404', async ({ brandsApi }) => {
-  //       const response = await brandsApi.deleteBrand('invalid-id');
-  //       expect(response.status()).toBe(404);
-  //     });
-
-  //   });
-
-  //   test.describe('🧨 Concurrency', () => {
-
-  //     test('Should handle concurrent brand creation safely', async ({ bombardEndpoint, brandsApi }) => {
-  //       const results = await bombardEndpoint({
-  //         times: 5,
-  //         requestFn: () => brandsApi.createBrand({ name: 'Porsche' }),
-  //       });
-
-  //       const successCount = results.filter(r => r.status() === 201).length;
-  //       expect(successCount).toBe(1); // unique index protection
-  //     });
-
-  //   });
+    expect(response.response.status()).toBe(200);
+    expect(response.body.status).toBe(true);
+    expect(response.body.data).toBeDefined();
+    expect(Array.isArray(response.body.data!.data)).toBe(true);
+    expect(response.body.data!.data.length).toBe(filter.limit);
+    const pagination = response.body.data!.pagination;
+    expect(pagination.page).toBe(String(filter.page));
+    expect(pagination.limit).toBe(String(filter.limit));
+    expect(pagination.total).toBe(totalSeeded);
+    expect(pagination.totalPages).toBe(Math.ceil(totalSeeded / filter.limit));
+    expect(pagination.hasMore).toBe(true);
+  });
 });

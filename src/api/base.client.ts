@@ -34,12 +34,17 @@ export class BaseApiClient {
 
   /** Dynamic request methods for any route */
   callRoute = {
-    get: async <Res>(route: IApiRoute): Promise<{ body: Res }> => {
-      const res = await this.request.get(
-        this.resolveRoute(route.URL),
-        this.getRequestOptions(route)
-      );
+    get: async <Res, Query extends Record<string, string | number | boolean>>(
+      route: IApiRoute,
+      query?: Query
+    ): Promise<APIResponse & { body: Res }> => {
+      const res = await this.request.get(this.resolveRoute(route.URL), {
+        ...this.getRequestOptions(route),
+        params: query,
+      });
+
       const body = (await res.json()) as Res;
+
       return Object.assign(res, { body });
     },
 
@@ -61,12 +66,22 @@ export class BaseApiClient {
       return Object.assign(res, { body });
     },
 
-    delete: async <Res>(route: IApiRoute): Promise<APIResponse & { body: Res }> => {
-      const res = await this.request.delete(
-        this.resolveRoute(route.URL),
-        this.getRequestOptions(route)
-      );
+    delete: async <Res>(
+      route: IApiRoute,
+      pathParams?: Record<string, string>
+    ): Promise<APIResponse & { body: Res }> => {
+      let url = route.URL;
+
+      if (pathParams) {
+        for (const key of Object.keys(pathParams)) {
+          url = url.replace(`:${key}`, pathParams[key]);
+        }
+      }
+
+      const res = await this.request.delete(this.resolveRoute(url), this.getRequestOptions(route));
+
       const body = (await res.json()) as Res;
+
       return Object.assign(res, { body });
     },
 

@@ -50,6 +50,10 @@ export class BrandFactory {
     return this.brands[brand];
   }
 
+  getAllBrands(): Record<BrandSlug, BrandDetails>{
+    return this.brands;
+  }
+
   // detect mime type
   private getMimeType(filePath: string): string {
     const ext = path.extname(filePath).toLowerCase();

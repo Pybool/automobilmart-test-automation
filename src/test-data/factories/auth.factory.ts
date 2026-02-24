@@ -23,6 +23,10 @@ export class AuthDataFactory {
     return `qa.admin@${domain}`;
   }
 
+  generatePublicEmail(domain = 'automobilmart.com'): string {
+    return `qa.public@${domain}`;
+  }
+
   generateInvalidEmail(): string {
     const id = this.nextId();
     const variants = [
