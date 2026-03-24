@@ -39,7 +39,7 @@ npm run scan
 npm start
 ```
 
-Dashboard will be available at: **http://localhost:3000**
+Dashboard will be available at: **http://localhost:8000**
 
 ### Directory Structure
 
@@ -216,7 +216,7 @@ Run as part of your CI pipeline:
     
 - name: Run Tests via API
   run: |
-    curl -X POST http://localhost:3000/api/run-test \
+    curl -X POST http://localhost:8000/api/run-test \
       -H "Content-Type: application/json" \
       -d '{"tag": "@smoke"}'
 ```

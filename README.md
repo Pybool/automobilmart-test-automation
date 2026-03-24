@@ -1,7 +1,7 @@
-# Car Purchase Application - Test Automation Framework
+# Automobilmart Nigeria - Test Automation Framework
 
 ## Overview
-Enterprise-grade test automation framework for the Car Purchase Platform, implementing a comprehensive multi-layered testing strategy across UI, API, contract, performance, and security testing levels.
+Enterprise-grade test automation framework for Automobilmart Car Purchase Platform, implementing a comprehensive multi-layered testing strategy across UI, API, contract, performance, and security testing levels.
 
 ## Tech Stack
 - **Language**: TypeScript 5.x
@@ -134,7 +134,7 @@ npm run perf:data:generate
 #### Start Monitoring Stack
 ```bash
 npm run perf:monitor:start
-# Starts Grafana (http://localhost:3000), InfluxDB, Prometheus
+# Starts Grafana (http://localhost:8000), InfluxDB, Prometheus
 ```
 
 #### Run Performance Tests

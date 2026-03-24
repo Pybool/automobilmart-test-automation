@@ -11,7 +11,9 @@ reports/
 screenshots/
 videos/
 downloads/
+custom-tools/
 trace/
+dump/
 
 # Environment
 .env

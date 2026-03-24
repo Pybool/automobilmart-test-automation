@@ -2,7 +2,7 @@ import { test, expect } from '../../src/fixtures/fixtures';
 
 test.describe('Authentication API (OTP Flow)', () => {
   // ------------- Start Happy path-----------------
-  test('@smoke @api should send OTP successfully', async ({ authApi }) => {
+  test('@smoke @api @auth should send OTP successfully', async ({ authApi }) => {
     const { body, response } = await authApi.sendLoginOtp();
 
     expect(response.ok()).toBeTruthy();
@@ -13,7 +13,7 @@ test.describe('Authentication API (OTP Flow)', () => {
     expect(body.data.success).toBeTruthy();
   });
 
-  test('@smoke @api should verify OTP and login user', async ({ authApi }) => {
+  test('@smoke @api @auth should verify OTP and login user', async ({ authApi }) => {
     const { email } = await authApi.sendLoginOtp();
 
     const { response } = await authApi.loginUser(email, '000000');
@@ -24,7 +24,7 @@ test.describe('Authentication API (OTP Flow)', () => {
     expect(response.body.data.refreshToken).toBeDefined();
   });
 
-  test('@smoke @api should retrieve user profile after login', async ({ authApi }) => {
+  test('@smoke @api @auth should retrieve user profile after login', async ({ authApi }) => {
     const { email } = await authApi.sendLoginOtp();
     await authApi.loginUser(email, '000000');
 
@@ -35,7 +35,7 @@ test.describe('Authentication API (OTP Flow)', () => {
     expect(profileResponse.body.data.email).toBe(email);
   });
 
-  test('@api should reject profile access without login', async ({ authApi }) => {
+  test('@api @auth should reject profile access without login', async ({ authApi }) => {
     const profileResponse = await authApi.getUserProfile();
 
     expect(profileResponse.body.status).toBeFalsy();
@@ -43,7 +43,7 @@ test.describe('Authentication API (OTP Flow)', () => {
   });
 
   // ------------- End Happy path-----------------
-  test('@api when invalid email is sent, should send not OTP successfully', async ({
+  test('@api @auth when invalid email is sent, should send not OTP successfully', async ({
     authApi,
   }) => {
     const { email, body, response } = await authApi.sendLoginOtp(false);
@@ -55,7 +55,7 @@ test.describe('Authentication API (OTP Flow)', () => {
     expect(body.data.message).toEqual(`Invalid email address '${email}' supplied`);
   });
 
-  test('@api should return (400) bad request and not return access and refresh tokens when valid email is sent, but no otp is sent', async ({
+  test('@api @auth should return (400) bad request and not return access and refresh tokens when valid email is sent, but no otp is sent', async ({
     authApi,
   }) => {
     const { email } = await authApi.sendLoginOtp();
@@ -68,7 +68,7 @@ test.describe('Authentication API (OTP Flow)', () => {
     expect(loginBody.data.message).toEqual('No otp code was supplied');
   });
 
-  test('@api should return (401) unauthorized and not return access and refresh tokens when valid email is sent, but wrong otp is sent', async ({
+  test('@api @auth should return (401) unauthorized and not return access and refresh tokens when valid email is sent, but wrong otp is sent', async ({
     authApi,
   }) => {
     const { email } = await authApi.sendLoginOtp();
@@ -81,7 +81,7 @@ test.describe('Authentication API (OTP Flow)', () => {
     expect(loginBody.data.message).toEqual('Invalid OTP');
   });
 
-  test('@api should return (400) bad request and not return access and refresh tokens when Invalid email is sent', async ({
+  test('@api @auth should return (400) bad request and not return access and refresh tokens when Invalid email is sent', async ({
     authApi,
     dataFactory,
   }) => {
@@ -94,7 +94,7 @@ test.describe('Authentication API (OTP Flow)', () => {
     expect(loginBody.data.message).toEqual(`Invalid email address '${invalidEmail}' supplied`);
   });
 
-  test('@api should return (400) bad request and not return access and refresh tokens when No email is sent', async ({
+  test('@api @auth should return (400) bad request and not return access and refresh tokens when No email is sent', async ({
     authApi,
   }) => {
     const { body: loginBody, response } = await authApi.loginUser(null, '000000');

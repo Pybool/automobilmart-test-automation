@@ -1,161 +1,361 @@
-name: Test Automation CI
+name: Automobilmart CI - Full Test Suite
 
 on:
   push:
-    branches: [main, develop, 'feature/**']
+    branches: [main, develop, staging]
   pull_request:
     branches: [main, develop]
-  schedule:
-    - cron: '0 2 * * *' # Nightly at 2 AM UTC
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target environment'
+        required: true
+        default: 'staging'
+        type: choice
+        options: [staging, production]
+      test_suite:
+        description: 'Test suite to run'
+        required: false
+        default: 'all'
+        type: choice
+        options: [all, api, e2e, contract, security]
 
 env:
-  NODE_VERSION: '18'
-  PLAYWRIGHT_VERSION: '1.40.1'
+  NODE_VERSION: '20'
+  API_BASE_URL: ${{ vars.API_BASE_URL || 'http://localhost:3000' }}
+  BASE_URL: ${{ vars.BASE_URL || 'http://localhost:4200' }}
+  MONGODB_URI: ${{ secrets.MONGODB_URI || 'mongodb://localhost:27017' }}
+  ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL || 'admin@test.com' }}
 
 jobs:
-  smoke-tests:
-    name: Smoke Tests
+  # ─── LINT & TYPE CHECK ───────────────────────────────────────────────────
+  lint:
+    name: Lint & Type Check
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' || github.event_name == 'pull_request'
-    strategy:
-      matrix:
-        browser: [chromium, firefox]
-      fail-fast: false
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
+          cache-dependency-path: automated-tests/package.json
 
       - name: Install dependencies
+        working-directory: automated-tests
         run: npm ci
 
-      - name: Install Playwright browsers
-        run: npx playwright install ${{ matrix.browser }} --with-deps
+      - name: Run lint
+        working-directory: automated-tests
+        run: npm run lint
 
-      - name: Run smoke tests
+      - name: Run type check
+        working-directory: automated-tests
+        run: npm run type-check
+
+  # ─── API TESTS ────────────────────────────────────────────────────────────
+  api-tests:
+    name: API Tests
+    runs-on: ubuntu-latest
+    needs: lint
+    services:
+      mongodb:
+        image: mongo:7.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: automated-tests/package.json
+
+      - name: Install dependencies
+        working-directory: automated-tests
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        working-directory: automated-tests
+        run: npx playwright install chromium --with-deps
+
+      - name: Wait for MongoDB
+        run: |
+          for i in $(seq 1 30); do
+            if mongosh --eval 'db.adminCommand("ping")' > /dev/null 2>&1; then
+              echo "MongoDB is ready"
+              break
+            fi
+            echo "Waiting for MongoDB... attempt $i"
+            sleep 2
+          done
+
+      - name: Run API Tests
+        working-directory: automated-tests
         env:
-          BROWSER: ${{ matrix.browser }}
-          BASE_URL: ${{ secrets.STAGING_URL }}
-          HEADLESS: true
-        run: npm run test:smoke
+          MONGODB_URI: mongodb://localhost:27017
+          API_BASE_URL: ${{ env.API_BASE_URL }}
+          CI: true
+        run: npx playwright test tests/api --reporter=list,junit --output=reports/playwright-report.xml
 
-      - name: Upload test results
+      - name: Upload API test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: smoke-results-${{ matrix.browser }}
+          name: api-test-results
           path: |
-            reports/
-            screenshots/
-            videos/
+            automated-tests/reports/
+            automated-tests/test-results/
+          retention-days: 14
 
-      - name: Notify Slack on failure
-        if: failure()
-        uses: slackapi/slack-github-action@v1
-        with:
-          webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
-          payload: |
-            {
-              "text": "🚨 Smoke tests FAILED on ${{ matrix.browser }}",
-              "blocks": [
-                {
-                  "type": "section",
-                  "text": {
-                    "type": "mrkdwn",
-                    "text": "*Smoke Tests Failed*\nBrowser: ${{ matrix.browser }}\nBranch: ${{ github.ref }}\nCommit: ${{ github.sha }}"
-                  }
-                }
-              ]
-            }
-
-  regression-tests:
-    name: Regression Tests
+  # ─── SECURITY TESTS ──────────────────────────────────────────────────────
+  security-tests:
+    name: Security Tests
     runs-on: ubuntu-latest
-    if: github.event_name == 'schedule' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
-    strategy:
-      matrix:
-        shard: [1, 2, 3, 4]
-      fail-fast: false
+    needs: lint
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
+          cache-dependency-path: automated-tests/package.json
 
       - name: Install dependencies
+        working-directory: automated-tests
         run: npm ci
 
-      - name: Install Playwright
+      - name: Install Playwright Chromium
+        working-directory: automated-tests
+        run: npx playwright install chromium --with-deps
+
+      - name: Run Security Tests
+        working-directory: automated-tests
+        env:
+          API_BASE_URL: ${{ env.API_BASE_URL }}
+          CI: true
+        run: npx playwright test tests/security --reporter=list,junit
+
+      - name: Upload Security Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-test-results
+          path: automated-tests/reports/
+          retention-days: 14
+
+  # ─── CONTRACT TESTS ──────────────────────────────────────────────────────
+  contract-tests:
+    name: Contract Tests
+    runs-on: ubuntu-latest
+    needs: lint
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: automated-tests/package.json
+
+      - name: Install dependencies
+        working-directory: automated-tests
+        run: npm ci
+
+      - name: Run Contract Tests (Consumer)
+        working-directory: automated-tests
+        run: npm run test:contract:consumer
+
+      - name: Upload Pact Files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pact-contracts
+          path: automated-tests/pacts/
+          retention-days: 30
+
+  # ─── E2E TESTS ────────────────────────────────────────────────────────────
+  e2e-tests:
+    name: E2E Tests
+    runs-on: ubuntu-latest
+    needs: [api-tests]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: automated-tests/package.json
+
+      - name: Install dependencies
+        working-directory: automated-tests
+        run: npm ci
+
+      - name: Install Playwright Browsers
+        working-directory: automated-tests
         run: npx playwright install --with-deps
 
-      - name: Run regression tests
+      - name: Run E2E Tests
+        working-directory: automated-tests
         env:
-          BASE_URL: ${{ secrets.STAGING_URL }}
-          SHARD: ${{ matrix.shard }}/4
-        run: npm run test:regression
+          BASE_URL: ${{ env.BASE_URL }}
+          API_BASE_URL: ${{ env.API_BASE_URL }}
+          CI: true
+        run: npx playwright test tests/e2e --reporter=list,junit,html
 
-      - name: Upload Allure results
+      - name: Upload E2E test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: allure-results-shard-${{ matrix.shard }}
-          path: allure-results/
+          name: e2e-test-results
+          path: |
+            automated-tests/reports/
+            automated-tests/test-results/
+          retention-days: 14
 
-      - name: Publish to TestRail
-        if: always()
-        run: node scripts/publish-to-testrail.js
-        env:
-          TESTRAIL_URL: ${{ secrets.TESTRAIL_URL }}
-          TESTRAIL_USER: ${{ secrets.TESTRAIL_USER }}
-          TESTRAIL_API_KEY: ${{ secrets.TESTRAIL_API_KEY }}
-
-  generate-report:
-    name: Generate Test Report
-    needs: [regression-tests]
+  # ─── PERFORMANCE TESTS ────────────────────────────────────────────────────
+  performance-tests:
+    name: Performance Tests (k6)
     runs-on: ubuntu-latest
-    if: always()
-    steps:
-      - uses: actions/checkout@v4
+    needs: api-tests
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
 
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install k6
+        run: |
+          curl https://github.com/grafana/k6/releases/download/v0.49.0/k6-v0.49.0-linux-amd64.tar.gz -L | tar xvz
+          sudo mv k6-v0.49.0-linux-amd64/k6 /usr/local/bin
+
+      - name: Create reports directory
+        working-directory: automated-tests
+        run: mkdir -p reports/k6
+
+      - name: Run k6 API Latency Test
+        working-directory: automated-tests
+        env:
+          API_BASE_URL: ${{ env.API_BASE_URL }}
+        run: |
+          k6 run tests/performance/k6/api-latency.k6.js \
+            -e API_BASE_URL=${{ env.API_BASE_URL }} \
+            --out json=reports/k6/api-latency-results.json \
+            || true
+
+      - name: Upload k6 Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-performance-results
+          path: automated-tests/reports/k6/
+          retention-days: 30
+
+  # ─── LOAD TESTS (JMeter) ─────────────────────────────────────────────────
+  load-tests:
+    name: Load Tests (JMeter)
+    runs-on: ubuntu-latest
+    needs: api-tests
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install JMeter
+        run: |
+          wget -q https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz
+          tar -xzf apache-jmeter-5.6.3.tgz
+          echo "$(pwd)/apache-jmeter-5.6.3/bin" >> $GITHUB_PATH
+
+      - name: Create JMeter reports directory
+        working-directory: automated-tests
+        run: mkdir -p reports/jmeter
+
+      - name: Run JMeter Load Test
+        working-directory: automated-tests
+        env:
+          API_BASE_URL: ${{ env.API_BASE_URL }}
+        run: |
+          BASE=$(echo ${{ env.API_BASE_URL }} | sed 's|http://||' | sed 's|:.*||')
+          PORT=$(echo ${{ env.API_BASE_URL }} | sed 's|.*:||')
+          jmeter -n \
+            -t tests/performance/jmeter/api-load-test.jmx \
+            -l reports/jmeter/results.jtl \
+            -e -o reports/jmeter/html-report \
+            -JBASE_URL=$BASE \
+            -JPORT=${PORT:-8000} \
+            -JTHREADS=20 \
+            -JRAMP_UP=30 \
+            -JDURATION=60 \
+            || true
+
+      - name: Upload JMeter Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jmeter-load-results
+          path: automated-tests/reports/jmeter/
+          retention-days: 30
+
+  # ─── REPORT SUMMARY ───────────────────────────────────────────────────────
+  report:
+    name: Test Report Summary
+    runs-on: ubuntu-latest
+    needs: [api-tests, e2e-tests, contract-tests, security-tests]
+    if: always()
+
+    steps:
       - name: Download all artifacts
         uses: actions/download-artifact@v4
         with:
-          path: allure-results-combined/
+          path: all-reports
 
-      - name: Generate Allure Report
-        uses: simple-elf/allure-report-action@v1
+      - name: Publish Test Report
+        uses: dorny/test-reporter@v1
+        if: always()
         with:
-          allure_results: allure-results-combined
-          allure_report: allure-report
-          allure_history: allure-history
+          name: Test Results
+          path: 'all-reports/**/*.xml'
+          reporter: java-junit
+          fail-on-error: false
 
-      - name: Deploy report to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
+      - name: Comment PR with results
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./allure-report
-
-      - name: Notify Slack with report link
-        uses: slackapi/slack-github-action@v1
-        with:
-          webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
-          payload: |
-            {
-              "text": "📊 Regression test report ready",
-              "blocks": [
-                {
-                  "type": "section",
-                  "text": {
-                    "type": "mrkdwn",
-                    "text": "*Test Report Available*\nView report: https://<your-org>.github.io/test-automation/"
-                  }
-                }
-              ]
-            }
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '## 🧪 Test Results\n\nAutomated test suite completed. Check the **Actions** tab for detailed results.\n\n| Suite | Status |\n|-------|--------|\n| API Tests | See artifacts |\n| E2E Tests | See artifacts |\n| Contract Tests | See artifacts |\n| Security Tests | See artifacts |'
+            })

@@ -1,7 +1,18 @@
 import fs from 'fs';
 import path from 'path';
 
-export type BrandSlug = 'bmw' | 'mercedes-benz' | 'lexus' | 'toyota' | 'honda' | 'audi';
+export type BrandSlug =
+  | 'bmw'
+  | 'mercedes-benz'
+  | 'lexus'
+  | 'toyota'
+  | 'honda'
+  | 'audi'
+  | 'tesla'
+  | 'porsche'
+  | 'ford'
+  | 'rivian'
+  | 'cadillac';
 
 export interface BrandDetails {
   name: string;
@@ -36,6 +47,26 @@ export class BrandFactory {
       name: 'Audi',
       images: ['src/test-data/images/audi/logos/audi-logo.png'],
     },
+    tesla: {
+      name: 'Tesla',
+      images: ['src/test-data/images/tesla/logos/tesla-logo.png'],
+    },
+    porsche: {
+      name: 'Porsche',
+      images: ['src/test-data/images/porsche/logos/porsche-logo.png'],
+    },
+    ford: {
+      name: 'Ford',
+      images: ['src/test-data/images/ford/logos/ford-logo.png'],
+    },
+    rivian: {
+      name: 'Rivian',
+      images: ['src/test-data/images/rivian/logos/rivian-logo.png'],
+    },
+    cadillac: {
+      name: 'Cadillac',
+      images: ['src/test-data/images/cadillac/logos/cadillac-logo.png'],
+    },
   };
 
   // pick random brand
@@ -50,7 +81,7 @@ export class BrandFactory {
     return this.brands[brand];
   }
 
-  getAllBrands(): Record<BrandSlug, BrandDetails>{
+  getAllBrands(): Record<BrandSlug, BrandDetails> {
     return this.brands;
   }
 

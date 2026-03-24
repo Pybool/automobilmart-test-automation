@@ -34,17 +34,19 @@ export class BaseApiClient {
 
   /** Dynamic request methods for any route */
   callRoute = {
-    get: async <Res, Query extends Record<string, string | number | boolean>>(
+    get: async <
+      Res,
+      Query extends Record<string, string | number | boolean> | undefined = undefined,
+    >(
       route: IApiRoute,
       query?: Query
     ): Promise<APIResponse & { body: Res }> => {
       const res = await this.request.get(this.resolveRoute(route.URL), {
         ...this.getRequestOptions(route),
-        params: query,
+        params: query as Record<string, string | number | boolean> | undefined,
       });
 
       const body = (await res.json()) as Res;
-
       return Object.assign(res, { body });
     },
 
@@ -53,6 +55,7 @@ export class BaseApiClient {
         this.resolveRoute(route.URL),
         this.getRequestOptions(route, data)
       );
+
       const body = (await res.json()) as Res;
       return Object.assign(res, { body });
     },

@@ -43,7 +43,7 @@ This will scan `../tests/` and create `data.json`.
 npm start
 ```
 
-Open browser to: **http://localhost:3000**
+Open browser to: **http://localhost:8000**
 
 ## Step 6: (Optional) Add Enhanced UI
 

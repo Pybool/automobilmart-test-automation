@@ -7,7 +7,13 @@ BRANDS = [
     "toyota",
     "honda",
     "audi",
+    "tesla",
+    "porsche",
+    "ford",
+    "rivian",
+    "cadillac",
 ]
+
 
 SUBFOLDERS = [
     "logos",

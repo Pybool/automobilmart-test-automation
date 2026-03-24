@@ -45,7 +45,9 @@ export default defineConfig({
     // {
     //   name: 'mobile-safari',
     //   use: { ...devices['iPhone 13'] },
-    // },
+    // }, 
+
+    // too many tests for my demo so the abov commented out
   ],
   webServer: process.env.START_LOCAL_SERVER ? {
     command: 'npm run start:test-server',

@@ -73,6 +73,7 @@ export class BrandsApi extends BaseApiClient {
     response: APIResponse & { body: CreateBrandResponse };
   }> {
     const brandDetails: BrandDetails = this.factory.getBrandDetails(brand);
+    console.log("brandDetails ",brand , brandDetails)
     const uploadResponse = await this.uploadBrandLogo(brandDetails.images);
     const route = API_ROUTES.CREATE_BRAND;
     let data: CreateBrandPayload | null = null;
